@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الاختبارات التفاعلية (15–21)</title>
   <style>
-    :root {
+    : root{
       --primary: #0f4c81;
       --primary-2: #1d6fa5;
       --bg: #f1f5f9;
@@ -104,11 +104,11 @@
       while ((m = qRegex.exec(sec)) !== null) {
         const qNum = m[1];
         const block = m[2];
-        const optMatches = [...block.matchAll(/([a-d])\s*[\.)–-]\s*([^
+        const optMatches = [...block.matchAll(/ ([a-d])\s*[\.)–-]\s*([^
 
 ]+)/gi)];
         if (optMatches.length >= 2) {
-          const qText = block.split(/a\s*[\.)–-]/i)[0].replace(/\s+/g, " ").trim();
+          const qText = block.split(/ a\s*[\.)–-]/i)[0].replace(/\s+/g, " ").trim();
           const opts = optMatches.slice(0, 4).map(x => `${x[1].toLowerCase()}. ${x[2].trim()}`);
           items.push({ qNum, qText, opts });
         }
@@ -228,7 +228,7 @@
         ${mcqHtml || '<div class="q-box ltr">راجع النص الخام أسفل الاختبار.</div>'}
 
         <div class="sec-title">3. Read and Complete</div>
-        ${comp.boxLine ? `<div class="q-box ltr"><strong>Words:</strong> ${comp.boxLine}<p style="margin-top:6px;">${comp.rest}</p></div>` : ""}
+        ${comp.boxLine? `<div class="q-box ltr"><strong>Words:</strong> ${comp.boxLine}<p style="margin-top:6px;">${comp.rest}</p></div>` : ""}
         ${compHtml}
 
         ${essayHtml}
