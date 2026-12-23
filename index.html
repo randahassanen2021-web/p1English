@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prep 1 - Sample Tests (El-Moasser Final Revision 2027)</title>
+  <title>Prep 1 Interactive Sample Tests (1–21) • El-Moasser 2027</title>
   <style>
     :root {
       --primary: #0f4c81;
@@ -15,8 +15,14 @@
       --muted: #475569;
       --border: #cbd5e1;
       --soft: #eff6ff;
-      --listening-bg: #fefce8;
-      --listening-border: #eab308;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-text: #14532d;
+      --bad-bg: #fee2e2;
+      --bad-border: #dc2626;
+      --bad-text: #7f1d1d;
+      --listen-bg: #fefce8;
+      --listen-border: #eab308;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,22 +32,22 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 20px;
+      padding: 18px;
     }
 
-    .app { max-width: 1000px; margin: 0 auto; }
+    .app { max-width: 1020px; margin: 0 auto; }
 
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
       padding: 24px;
       border-radius: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: 0 6px 18px rgba(15, 76, 129, 0.18);
     }
 
-    header h1 { font-size: 1.75rem; margin-bottom: 6px; }
-    header p { opacity: 0.92; font-size: 0.98rem; }
+    header h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    header p { opacity: 0.94; font-size: 0.96rem; }
 
     .controls {
       display: flex;
@@ -53,32 +59,32 @@
       border: 1px solid var(--border);
       padding: 14px;
       border-radius: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
 
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    select, button {
+    select, button, input[type="text"] {
       font-family: inherit;
       font-size: 0.92rem;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      cursor: pointer;
     }
 
-    select { background: #fff; color: var(--text); min-width: 220px; }
+    select, input[type="text"] { background: #fff; color: var(--text); }
+    select { min-width: 220px; }
 
     button {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
       font-weight: 600;
+      cursor: pointer;
     }
 
     button:hover { background: var(--primary-light); }
@@ -95,12 +101,27 @@
       border-color: var(--accent);
     }
 
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--soft);
+      border: 1px solid #93c5fd;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .score-num { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+
     .test-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 22px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
@@ -119,29 +140,51 @@
       background: var(--soft);
       color: var(--primary);
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 0.85rem;
     }
 
-    .q-block { margin-bottom: 16px; }
-    .q-title { font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .q-block { margin-bottom: 18px; }
+    .q-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 1.02rem; }
+
+    .mcq-item { margin-bottom: 12px; }
+    .mcq-q { font-weight: 600; margin-bottom: 6px; }
 
     .options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 7px;
       list-style: none;
-      margin-top: 6px;
     }
 
-    .options li {
+    .opt-btn {
+      width: 100%;
+      text-align: left;
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.92rem;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      padding: 8px 11px;
+      border-radius: 7px;
+      font-weight: 500;
     }
+
+    .opt-btn:hover { border-color: var(--primary); background: var(--soft); }
+    .opt-btn.selected { border-color: var(--primary); background: #dbeafe; font-weight: 700; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 700; }
+
+    .fill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .fill-input { min-width: 160px; max-width: 240px; }
+    .fill-input.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+    .fill-input.wrong { background: var(--bad-bg); border-color: var(--bad-border); }
 
     .box-words {
       background: var(--soft);
@@ -149,7 +192,7 @@
       padding: 10px 14px;
       border-radius: 8px;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       word-spacing: 6px;
     }
 
@@ -158,28 +201,52 @@
       border-left: 4px solid var(--primary);
       padding: 12px 14px;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       font-size: 0.95rem;
     }
 
-    .dialogue p { margin-bottom: 4px; }
+    .answer-key {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      color: var(--ok-text);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .show-keys .answer-key { display: block; }
 
     .listening-box {
       display: none;
       margin-top: 14px;
-      background: var(--listening-bg);
-      border: 1px solid var(--listening-border);
+      background: var(--listen-bg);
+      border: 1px solid var(--listen-border);
       border-radius: 10px;
       padding: 14px;
     }
 
     .show-listening .listening-box { display: block; }
-
     .listening-box h4 { color: #854d0e; margin-bottom: 6px; }
 
+    .test-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .test-score { font-weight: 800; color: var(--primary); font-size: 1.05rem; }
+
     @media print {
+      .controls, .test-footer button { display: none; }
       body { background: #fff; padding: 0; }
-      .controls { display: none; }
       .test-card { break-inside: page; box-shadow: none; }
     }
   </style>
@@ -187,444 +254,549 @@
 <body>
   <div class="app" id="app">
     <header>
-      <h1>Sample Tests — Prep 1 (First Term 2027)</h1>
-      <p>El-Moasser Final Revision • Units 1–6 &amp; General Exams (1 to 21)</p>
+      <h1>Interactive Sample Tests (1–21) • Prep 1 First Term 2027</h1>
+      <p>El-Moasser Final Revision • Auto-Grading MCQ &amp; Fill-in-the-Blank + Model Answers &amp; Listening Texts</p>
     </header>
 
     <div class="controls">
-      <div class="filter-group">
-        <label for="testSelect"><strong>Jump to Test:</strong></label>
+      <div class="group">
+        <label for="testSelect"><strong>Test:</strong></label>
         <select id="testSelect" onchange="filterTests()">
           <option value="all">All Sample Tests (1–21)</option>
         </select>
       </div>
-      <div class="filter-group">
-        <button type="button" class="secondary" id="listeningBtn" onclick="toggleListening()">
-          Show Listening Texts
-        </button>
-        <button type="button" onclick="window.print()">Print / Save PDF</button>
+      <div class="group">
+        <button type="button" class="secondary" id="keyBtn" onclick="toggleKeys()">Show Answer Keys</button>
+        <button type="button" class="secondary" id="listenBtn" onclick="toggleListening()">Show Listening Texts</button>
+        <button type="button" onclick="gradeAllTests()">Grade All Tests</button>
+        <button type="button" class="secondary" onclick="resetAll()">Reset</button>
+        <button type="button" class="secondary" onclick="window.print()">Print / PDF</button>
       </div>
+    </div>
+
+    <div class="score-banner">
+      <div>
+        <div class="score-num" id="totalScore">Total Score: 0 / 0</div>
+        <div style="color:var(--muted);font-size:0.9rem;">Select choices or type answers in each test, then click "Grade Test" or "Grade All Tests".</div>
+      </div>
+      <div id="percentBadge" class="badge">0%</div>
     </div>
 
     <div id="testsContainer"></div>
   </div>
 
   <script>
-    const SAMPLE_TESTS = [
+    const TESTS = [
       {
-        num: 1,
-        subtitle: "On Unit 1",
-        listen: ["Basant loves _____ life.", "She spends three hours on her _____.", "She uses social media to _____ with her friends."],
+        num: 1, title: "On Unit 1",
+        listeningText: "Basant is thirteen years old. She loves digital life. She uses her smartphone to send funny pictures to her friends. She spends three hours on her tablet. She uses social media to chat with her friends. She enjoys using all digital devices.",
+        listen: [
+          ["Basant loves _____ life.", "digital"],
+          ["She spends three hours on her _____.", "tablet"],
+          ["She uses social media to _____ with her friends.", "chat"]
+        ],
         mcq: [
-          ["We add the suffix \"_____\" to get the noun from the verb \"record\".", ["a. -our", "b. -ive", "c. -er", "d. -ness"]],
-          ["The antonym of the word \"safe\" is \"_____\".", ["a. correct", "b. smart", "c. colorful", "d. dangerous"]],
-          ["A/An _____ is an interactive board used in classrooms for teaching lessons.", ["a. smartboard", "b. screen time", "c. night mode", "d. social media"]],
-          ["I need to _____ my screen time because it affects my sleep badly.", ["a. create", "b. reduce", "c. increased", "d. [...]"]]
+          ["We add the suffix \"_____\" to get the noun from the verb \"record\".", ["a. -our", "b. -ive", "c. -er", "d. -ness"], 2],
+          ["The antonym of the word \"safe\" is \"_____\".", ["a. correct", "b. smart", "c. colorful", "d. dangerous"], 3],
+          ["A/An _____ is an interactive board used in classrooms for teaching lessons.", ["a. smartboard", "b. screen time", "c. night mode", "d. social media"], 0],
+          ["I need to _____ my screen time because it affects my sleep badly.", ["a. create", "b. reduce", "c. increased", "d. [...]"], 1]
         ],
         wordBox: "support - headphones - achieve - smartboards - wise - smartphone",
-        completeText: "Technology has a great effect on all of us. Digital devices help us (1) _____ different tasks every day. We can use a (2) _____ to make video calls with our friends. Teachers use (3) _____ to show their students videos and pictures. People use their (4) _____ to listen to their favorite music.",
+        complete: [
+          ["Technology has a great effect on all of us. Digital devices help us (1) _____ different tasks every day.", "achieve"],
+          ["We can use a (2) _____ to make video calls with our friends.", "smartphone"],
+          ["Teachers use (3) _____ to show their students videos and pictures.", "smartboards"],
+          ["People use their (4) _____ to listen to their favorite music.", "headphones"]
+        ],
         passage: "Ali was a small boy who loved food and toys. He always wanted more, even when he already had enough. One day, Ali saw his friends sharing apples. Instead of sharing, he grabbed many apples for himself. His friends felt sad and left him alone. Later, Ali tried to eat all the apples, but his stomach hurt. He cried and wished he had shared the apples. The next day, Ali saw his friends again. He gave them some bread and water. They smiled and forgave him. Ali learned that sharing makes life better than being greedy. From then on, he changed.",
         passageMcq: [
-          ["The underlined word \"greedy\" is the opposite of \"_____\".", ["a. happy", "b. lazy", "c. generous", "d. not kind"]],
-          ["Ali loved _____ and toys.", ["a. trees", "b. apps", "c. clothes", "d. food"]]
+          ["The underlined word \"greedy\" is the opposite of \"_____\".", ["a. happy", "b. lazy", "c. generous", "d. not kind"], 2],
+          ["Ali loved _____ and toys.", ["a. trees", "b. apps", "c. clothes", "d. food"], 3]
         ],
-        passageOpen: [
-          "What is the main idea of the text?",
-          "Why couldn't Ali eat all the apples?",
-          "What does the underlined pronoun \"them\" refer to?",
-          "What might have happened if Ali had been greedy? Why?"
-        ],
+        passageKey: "Main idea: Sharing is better than being greedy. | Stomach hurt because he ate too many apples. | them = his friends. | He would lose his friends and stay alone.",
         story: ["How did the children solve their first challenge?", "How do you think the children felt when the box finally opened?", "What was the children's first challenge?"],
-        rewrite: [
-          "1. Ahmed always comes early. (never)",
-          "2. My sister sends an email in the morning. (sometimes)",
-          "3. She never eats noodles. (doesn't)",
-          "4. She sometimes goes to the sports club. (from time to time)"
-        ],
-        dialogue: [
-          "Jana: What digital devices can help you do your homework, Safaa?",
-          "Safaa: My computer helps me do my homework.",
-          "Jana: Great! How?",
-          "Safaa: (1) _____",
-          "Jana: (2) _____?",
-          "Safaa: Yes, typing is easier than handwriting.",
-          "Jana: (3) _____?",
-          "Safaa: I use the printer."
-        ],
-        writing: "Write an informal email of NINETY (90) words to your friend Heba about your digital day. Your name is Sama (sama@yahoo.com) and your friend's email is heba27@yahoo.com.",
-        listeningText: "Basant is thirteen years old. She loves digital life. She uses her smartphone to send funny pictures to her friends. She spends three hours on her tablet. She uses social media to chat with her friends. She enjoys using all digital devices."
+        storyKey: "By sharing ideas and helping each other. | Happy, excited, and proud. | Opening a locked box.",
+        rewrite: ["1. Ahmed always comes early. (never)", "2. My sister sends an email in the morning. (sometimes)", "3. She never eats noodles. (doesn't)", "4. She sometimes goes to the sports club. (from time to time)"],
+        rewriteKey: "1. Ahmed never comes late. | 2. My sister sometimes sends an email in the morning. | 3. She doesn't eat noodles. | 4. She goes to the sports club from time to time.",
+        dialogue: ["Jana: What digital devices can help you do your homework, Safaa?", "Safaa: My computer helps me do my homework.", "Jana: Great! How?", "Safaa: (1) _____", "Jana: (2) _____?", "Safaa: Yes, typing is easier than handwriting.", "Jana: (3) _____?", "Safaa: I use the printer."],
+        dialogueKey: "(1) I use the keyboard to type. | (2) Do you like typing on the keyboard? | (3) How do you print your homework?",
+        writing: "Write an informal email of NINETY (90) words to your friend Heba about your digital day. (From: sama@yahoo.com, To: heba27@yahoo.com)"
       },
       {
-        num: 2,
-        subtitle: "On Unit 2",
-        listen: ["Yara's room is quiet and _____.", "Yara begins with a to-do list to plan her _____.", "Yara uses colorful _____ to keep her subjects organized."],
+        num: 2, title: "On Unit 2",
+        listeningText: "I am Yara. I study in my room every evening because it's quiet and comfortable. I begin with a to-do list to plan my tasks. Then I spend 30 minutes reviewing my notes. I use colorful folders to keep my subjects organized.",
+        listen: [
+          ["Yara's room is quiet and _____.", "comfortable"],
+          ["Yara begins with a to-do list to plan her _____.", "tasks"],
+          ["Yara uses colorful _____ to keep her subjects organized.", "folders"]
+        ],
         mcq: [
-          ["The synonym of the word \"neat\" is \"_____\".", ["a. messy", "b. rude", "c. noisy", "d. [...]"]],
-          ["The suffix \"_____\" changes the verb \"enjoy\" into an adjective.", ["a. -er", "b. -ive", "c. -able", "d. -ion"]],
-          ["Having healthy meals is very important. It has positive _____.", ["a. illnesses", "b. mistakes", "c. troubles", "d. effects"]],
-          ["\"_____\" means related to hearing things.", ["a. Visual", "b. Auditory", "c. Kinesthetic", "d. Visible"]]
+          ["The synonym of the word \"neat\" is \"_____\".", ["a. messy", "b. rude", "c. noisy", "d. organized"], 3],
+          ["The suffix \"_____\" changes the verb \"enjoy\" into an adjective.", ["a. -er", "b. -ive", "c. -able", "d. -ion"], 2],
+          ["Having healthy meals is very important. It has positive _____.", ["a. illnesses", "b. mistakes", "c. troubles", "d. effects"], 3],
+          ["\"_____\" means related to hearing things.", ["a. Visual", "b. Auditory", "c. Kinesthetic", "d. Visible"], 1]
         ],
         wordBox: "creates - solving - Learning - thinkers - enjoyable",
-        completeText: "Teamwork teaches students cooperation and leadership; it helps them to be creative thinkers. (1) _____ with others helps students to make new friends because they spend much time with each other doing projects, (2) _____ problems, and doing experiments. Modern technology makes group learning very (3) _____. Students can use apps and websites on the internet to find information about their work. Using digital devices (4) _____ powerful learning experiences.",
-        passage: "Sara was a smart girl who liked to study alone. She thought working alone helped her focus better. One day, her teacher asked the class to work in groups for a science project. Sara joined a group with three classmates. They shared ideas, helped each other and finished the project quickly. Sara realized that learning in groups was fun and useful. She understood things faster and enjoyed talking with her friends. From that day on, Sara liked group work and always joined her classmates in learning together.",
+        complete: [
+          ["(1) _____ with others helps students to make new friends because they spend much time together.", "Learning"],
+          ["Doing projects, (2) _____ problems, and doing experiments.", "solving"],
+          ["Modern technology makes group learning very (3) _____.", "enjoyable"],
+          ["Using digital devices (4) _____ powerful learning experiences.", "creates"]
+        ],
+        passage: "Sara was a smart girl who liked to study alone. She thought working alone helped her focus better. One day, her teacher asked the class to work in groups for a science project. Sara joined a group with three classmates. They shared ideas, helped each other and finished the project quickly. Sara realized that learning in groups was fun and useful.",
         passageMcq: [
-          ["The underlined word \"smart\" means \"_____\".", ["a. annoyed", "b. different", "c. lazy", "d. intelligent"]],
-          ["Sara worked in a group for a _____ project.", ["a. history", "b. science", "c. math", "d. geography"]]
+          ["The underlined word \"smart\" means \"_____\".", ["a. annoyed", "b. different", "c. lazy", "d. intelligent"], 3],
+          ["Sara worked in a group for a _____ project.", ["a. history", "b. science", "c. math", "d. geography"], 1]
         ],
-        passageOpen: [
-          "What is the main idea of the text?",
-          "What does the underlined pronoun \"She\" refer to?",
-          "Give evidence from the text that working in groups is important."
-        ],
+        passageKey: "Main idea: Benefits of group learning. | She = Sara. | They shared ideas, helped each other, and finished quickly.",
         story: ["How do you think the team showed unity?", "What did Sara think about respect?", "What was the second challenge?"],
-        rewrite: [
-          "1. Nora washes the dishes every day. (now)",
-          "2. He doesn't speak English well. (can't)",
-          "3. I am revising for my exams now. (Look!)",
-          "4. She is able to solve the problem. (can)"
-        ],
-        dialogue: [
-          "Amira: Do you think playing sports is important?",
-          "Ahmed: (1) _____",
-          "Amira: (2) _____?",
-          "Ahmed: My favorite sport is football.",
-          "Amira: (3) _____?",
-          "Ahmed: I play it in the club.",
-          "Amira: How often do you play football?",
-          "Ahmed: Twice a week."
-        ],
-        writing: "Write a paragraph of NINETY (90) words on: \"Learning styles\".",
-        listeningText: "I am Yara. I study in my room every evening because it's quiet and comfortable. I begin with a to-do list to plan my tasks. Then I spend 30 minutes reviewing my notes. I use colorful folders to keep my subjects organized."
+        storyKey: "By cooperating and supporting each other. | Respect means listening to and caring for each other. | Crossing the invisible bridge.",
+        rewrite: ["1. Nora washes the dishes every day. (now)", "2. He doesn't speak English well. (can't)", "3. I am revising for my exams now. (Look!)", "4. She is able to solve the problem. (can)"],
+        rewriteKey: "1. Nora is washing the dishes now. | 2. He can't speak English well. | 3. Look! I am revising for my exams. | 4. She can solve the problem.",
+        dialogue: ["Amira: Do you think playing sports is important?", "Ahmed: (1) _____", "Amira: (2) _____?", "Ahmed: My favorite sport is football.", "Amira: (3) _____?", "Ahmed: I play it in the club."],
+        dialogueKey: "(1) Yes, I do. | (2) What is your favorite sport? | (3) Where do you play it?",
+        writing: "Write a paragraph of NINETY (90) words on: \"Learning styles\"."
       },
       {
-        num: 3,
-        subtitle: "On Unit 3",
-        listen: ["Dr. Samira showed great love for _____.", "Dr. Samira was _____ to study physics.", "She is a great role _____ for many people."],
+        num: 3, title: "On Unit 3",
+        listeningText: "Dr. Samira Moussa was a true hero. She always wanted to help her community. She was born in Egypt in 1917. She showed great love for science. She was determined to study physics. She was one of the first Egyptian women to get a PhD in Atomic Radiation. She is a great role model for many people.",
+        listen: [
+          ["Dr. Samira showed great love for _____.", "science"],
+          ["Dr. Samira was _____ to study physics.", "determined"],
+          ["She is a great role _____ for many people.", "model"]
+        ],
         mcq: [
-          ["Winning the gold medal was a big _____ for our team.", ["a. achievement", "b. loss", "c. drought", "d. Overcome"]],
-          ["To change the word \"treat\" into a noun, we add the suffix \"_____\".", ["a. -ive", "b. -ful", "c. -ment", "d. -less"]],
-          ["The words \"inspire\" and \"encourage\" are \"_____\".", ["a. synonyms", "b. antonyms", "c. adjectives", "d. adverbs"]],
-          ["\"_____\" means to feel admiration for someone.", ["a. [...] ", "b. Respect", "c. Neglect", "d. Inspire"]]
+          ["Winning the gold medal was a big _____ for our team.", ["a. achievement", "b. loss", "c. drought", "d. overcome"], 0],
+          ["To change the word \"treat\" into a noun, we add the suffix \"_____\".", ["a. -ive", "b. -ful", "c. -ment", "d. -less"], 2],
+          ["The words \"inspire\" and \"encourage\" are \"_____\".", ["a. synonyms", "b. antonyms", "c. adjectives", "d. adverbs"], 0],
+          ["\"_____\" means to feel admiration for someone.", ["a. Harm", "b. Respect", "c. Neglect", "d. Inspire"], 1]
         ],
         wordBox: "community - inspires - kidney - methods - lazy - pollution",
-        completeText: "Dr. Mohamed Ghoniem is a famous Egyptian doctor and a hero to many people. He is a determined doctor who worked hard to help people with (1) _____ diseases. Dr. Ghoniem's achievements are many, as he developed new (2) _____ for kidney transplants and helped many patients in his (3) _____. Dr. Ghoniem (4) _____ young doctors to become better and to help others.",
-        passage: "Egypt has many great heroes. Magdy Yacoub is a famous heart doctor. He helped many people and saved lives. He built a heart center in Aswan to help poor patients. Ahmed Zewail was a smart scientist. He won the Nobel Prize in Chemistry. He studied very fast chemical reactions. His work helped science and medicine. Both men loved Egypt and worked hard to make it better. They are role models for young people. Their work shows that learning and helping others is very important. Egypt is proud of them. They will always be remembered as true heroes.",
+        complete: [
+          ["Dr. Mohamed Ghoniem worked hard to help people with (1) _____ diseases.", "kidney"],
+          ["He developed new (2) _____ for kidney transplants.", "methods"],
+          ["He helped many patients in his (3) _____.", "community"],
+          ["Dr. Ghoniem (4) _____ young doctors to become better.", "inspires"]
+        ],
+        passage: "Egypt has many great heroes. Magdy Yacoub is a famous heart doctor. He helped many people and saved lives. He built a heart center in Aswan to help poor patients. Ahmed Zewail was a smart scientist. He won the Nobel Prize in Chemistry.",
         passageMcq: [
-          ["The underlined word \"true\" means _____.", ["a. weak", "b. scared", "c. [...] ", "d. [...]"]],
-          ["Magdy Yacoub built a heart center in _____.", ["a. Cairo", "b. Luxor", "c. Aswan", "d. Alexandria"]]
+          ["The underlined word \"true\" means _____.", ["a. weak", "b. scared", "c. real", "d. lazy"], 2],
+          ["Magdy Yacoub built a heart center in _____.", ["a. Cairo", "b. Luxor", "c. Aswan", "d. Alexandria"], 2]
         ],
-        passageOpen: [
-          "Give a suitable title for the text.",
-          "What does the underlined word \"Their\" refer to?",
-          "Why do you think Dr. Magdy Yacoub and Ahmed Zewail are great heroes?",
-          "Give evidence from the text that Magdy Yacoub helped people."
-        ],
+        passageKey: "Title: Great Egyptian Heroes. | Their = Magdy Yacoub and Ahmed Zewail. | They served science and helped people. | He built a heart center in Aswan.",
         story: ["Who opened the magical book?", "Do you think values are important? Why?", "Why was Omar scared?"],
-        rewrite: [
-          "1. She called her friends last week. (ago)",
-          "2. She never shared her toys with her friends. (didn't)",
-          "3. I didn't put much sugar in my tea. (a little)",
-          "4. I invited a tourist to come to my house last year. (in)"
-        ],
-        dialogue: [
-          "Mohamed: What are you doing, Amir?",
-          "Amir: I'm doing research about my role model.",
-          "Mohamed: (1) _____?",
-          "Amir: My role model is Ahmed El-Mansy.",
-          "Mohamed: (2) _____?",
-          "Amir: I admire him because he gave his life to keep Egypt safe.",
-          "Mohamed: What lesson do you learn from Ahmed El-Mansy?",
-          "Amir: (3) _____",
-          "Mohamed: You're right, we all should learn how to protect our country."
-        ],
-        writing: "Write a biography of NINETY (90) words on: \"Your role model\".",
-        listeningText: "Dr. Samira Moussa was a true hero. She always wanted to help her community. She was born in Egypt in 1917. She showed great love for science. She was determined to study physics. She was one of the first Egyptian women to get a PhD in Atomic Radiation. She is a great role model for many people."
+        storyKey: "Mr. Adam. | Yes, because they guide our actions and build good communities. | Because the classroom was unfamiliar and full of challenges.",
+        rewrite: ["1. She called her friends last week. (ago)", "2. She never shared her toys with her friends. (didn't)", "3. I didn't put much sugar in my tea. (a little)", "4. I invited a tourist to come to my house last year. (in)"],
+        rewriteKey: "1. She called her friends 7 days ago. | 2. She didn't share her toys with her friends. | 3. I put a little sugar in my tea. | 4. I invited a tourist to my house in 2025.",
+        dialogue: ["Mohamed: What are you doing, Amir?", "Amir: I'm doing research about my role model.", "Mohamed: (1) _____?", "Amir: My role model is Ahmed El-Mansy.", "Mohamed: (2) _____?", "Amir: I admire him because he gave his life to keep Egypt safe."],
+        dialogueKey: "(1) Who is your role model? | (2) Why do you admire him?",
+        writing: "Write a biography of NINETY (90) words on: \"Your role model\"."
       },
       {
-        num: 4,
-        subtitle: "On Unit 4",
-        listen: ["Amir was _____ about his birthday.", "He invited _____ close friends to his party.", "Amir faced a difficult decision, but he was _____ and solved the problem."],
+        num: 4, title: "On Unit 4",
+        listeningText: "Last Monday was Amir's birthday. He was excited about his birthday. He planned a small birthday party after school. He invited eight close friends to the party. Amir faced a difficult decision, but he was wise and solved the problem.",
+        listen: [
+          ["Amir was _____ about his birthday.", "excited"],
+          ["He invited _____ close friends to his party.", "eight"],
+          ["Amir faced a difficult decision, but he was _____ and solved the problem.", "wise"]
+        ],
         mcq: [
-          ["A/An _____ means something you want to achieve.", ["a. opinion", "b. problem", "c. goal", "d. six"]],
-          ["To get the opposite of the word \"honest\", we add the prefix \"_____\".", ["a. un-", "b. ir-", "c. dis-", "d. im-"]],
-          ["The word \"easy\" has the same meaning as \"_____\".", ["a. smart", "b. simple", "c. skillful", "d. difficult"]],
-          ["Mai is _____. She was always late for her school.", ["a. responsible", "b. careful", "c. organized", "d. irresponsible"]]
+          ["A/An _____ means something you want to achieve.", ["a. opinion", "b. problem", "c. goal", "d. six"], 2],
+          ["To get the opposite of the word \"honest\", we add the prefix \"_____\".", ["a. un-", "b. ir-", "c. dis-", "d. im-"], 2],
+          ["The word \"easy\" has the same meaning as \"_____\".", ["a. smart", "b. simple", "c. skillful", "d. difficult"], 1],
+          ["Mai is _____. She was always late for her school.", ["a. responsible", "b. careful", "c. organized", "d. irresponsible"], 3]
         ],
         wordBox: "coach - faced - decision - recover - injured",
-        completeText: "Adam is a young athlete. Last year, he (1) _____ a problem before a big race. He (2) _____ his foot during training. His (3) _____ advised him not to take part in the race. Adam listened carefully to his coach's advice and thought it was a wise (4) _____ to rest until he got better.",
-        passage: "During a group project, Mona noticed that one of her classmates copied information from a website without saying where she got it. She wasn't sure what to do. After thinking about it, she decided to speak honestly with her classmate and explained why that choice wasn't fair. Her classmate apologized and agreed to fix the mistake by adding the source. Later, their teacher was proud of them because they worked together to solve the problem. Mona felt proud too for doing the right thing and helping her group take responsibility for their work.",
+        complete: [
+          ["Last year, he (1) _____ a problem before a big race.", "faced"],
+          ["He (2) _____ his foot during training.", "injured"],
+          ["His (3) _____ advised him not to take part in the race.", "coach"],
+          ["It was a wise (4) _____ to rest until he got better.", "decision"]
+        ],
+        passage: "During a group project, Mona noticed that one of her classmates copied information from a website without saying where she got it. Mona spoke honestly with her classmate, who apologized and added the source.",
         passageMcq: [
-          ["Mona talked with her classmate because _____.", ["a. she didn't do any work", "b. she was late for class", "c. she copied without saying the source", "d. she forgot the poster"]],
-          ["The opposite of the underlined word \"fair\" is \"_____\".", ["a. honest", "b. unfair", "c. clear", "d. kind"]]
+          ["Mona talked with her classmate because _____.", ["a. she didn't do any work", "b. she was late for class", "c. she copied without saying the source", "d. she forgot the poster"], 2],
+          ["The opposite of the underlined word \"fair\" is \"_____\".", ["a. honest", "b. unfair", "c. clear", "d. kind"], 1]
         ],
-        passageOpen: [
-          "What is the main idea of the text?",
-          "Why was the teacher proud?",
-          "What does the underlined pronoun \"them\" refer to?",
-          "Give evidence from the text that Mona made the right choice."
-        ],
+        passageKey: "Main idea: Honesty and responsibility in teamwork. | Because they worked together to solve the problem. | them = Mona and her classmate. | She spoke honestly and fixed the source mistake.",
         story: ["What did the team do when their ideas failed at first?", "What do you think makes a good leader?", "What did the children agree to do?"],
-        rewrite: [
-          "1. It is important to go to bed early on school days. (should)",
-          "2. If it doesn't rain, we will go to the park. (won't)",
-          "3. It isn't good to skip breakfast. (shouldn't)",
-          "4. We can arrive early. In this case, we'll see the show. (If)"
-        ],
-        dialogue: [
-          "Omar: Do you usually make smart choices?",
-          "Khaled: (1) _____",
-          "Omar: (2) _____?",
-          "Khaled: Sure! I stopped eating junk food last month.",
-          "Omar: Really? (3) _____?",
-          "Khaled: I decided that because junk food is bad for my health.",
-          "Omar: That's true. It causes many health problems.",
-          "Khaled: Yes, and now I feel much better.",
-          "Omar: Great! I hope you keep making smart choices."
-        ],
-        writing: "Write a social media post of NINETY (90) words on: \"A problem you faced\".",
-        listeningText: "Last Monday was Amir's birthday. He was excited about his birthday. He planned a small birthday party after school. He invited eight close friends to the party. Amir faced a difficult decision, but he was wise and solved the problem."
+        storyKey: "They kept trying and didn't give up. | Listening, fairness, and encouraging others. | To respect each other and share roles.",
+        rewrite: ["1. It is important to go to bed early on school days. (should)", "2. If it doesn't rain, we will go to the park. (won't)", "3. It isn't good to skip breakfast. (shouldn't)", "4. We can arrive early. In this case, we'll see the show. (If)"],
+        rewriteKey: "1. You should go to bed early on school days. | 2. We won't go to the park if it rains. | 3. You shouldn't skip breakfast. | 4. If we arrive early, we'll see the show.",
+        dialogue: ["Omar: Do you usually make smart choices?", "Khaled: (1) _____", "Omar: (2) _____?", "Khaled: Sure! I stopped eating junk food last month.", "Omar: Really? (3) _____?"],
+        dialogueKey: "(1) Yes, I do. | (2) Can you give me an example? | (3) Why did you stop eating it?",
+        writing: "Write a social media post of NINETY (90) words on: \"A problem you faced\"."
       },
       {
-        num: 5,
-        subtitle: "On Unit 5",
-        listen: ["A vet is a doctor who _____ animals.", "Ali loves _____.", "_____ work with many different animals."],
+        num: 5, title: "On Unit 5",
+        listeningText: "Ali's dream job is to become a vet. A vet is a doctor who treats animals. Ali loves animals, so he thinks this job is good for him. The good side is caring for sick animals and making them feel better. Vets also work with many different animals.",
+        listen: [
+          ["A vet is a doctor who _____ animals.", "treats"],
+          ["Ali loves _____.", "animals"],
+          ["_____ work with many different animals.", "Vets"]
+        ],
         mcq: [
-          ["Good _____ is the key to a bright future.", ["a. education", "b. laziness", "c. sadness", "d. sickness"]],
-          ["The word \"succeed\" is the opposite of \"_____\".", ["a. feel", "b. full", "c. fail", "d. fill"]],
-          ["\"_____\" means a strong hope for something.", ["a. Wish", "b. Sleep", "c. Exercise", "d. Test"]],
-          ["The suffix \"-ed\" changes the verb \"disappoint\" into a/an _____.", ["a. adverb", "b. noun", "c. adjective", "d. [...]"]]
+          ["Good _____ is the key to a bright future.", ["a. education", "b. laziness", "c. sadness", "d. sickness"], 0],
+          ["The word \"succeed\" is the opposite of \"_____\".", ["a. feel", "b. full", "c. fail", "d. fill"], 2],
+          ["\"_____\" means a strong hope for something.", ["a. Wish", "b. Sleep", "c. Exercise", "d. Test"], 0],
+          ["The suffix \"-ed\" changes the verb \"disappoint\" into a/an _____.", ["a. adverb", "b. noun", "c. adjective", "d. verb"], 2]
         ],
         wordBox: "career - university - doctor - teacher - talent",
-        completeText: "I am Mazen. I always think about my future (1) _____. I wish to find a profession that matches my (2) _____ and makes me happy. I love helping people, so I want to become a (3) _____ one day. I know that I need a good education to reach my dream. After school, I will go to (4) _____ to study medicine. I will also need training in hospitals.",
-        passage: "Everyone has dreams and hopes for the future. Some people want to become doctors, engineers, or artists. Others dream of starting a business or helping their community. To discover your future, you need to think about your talents and what you enjoy doing. It's also important to set a clear goal and make a good plan. When you work hard and believe in yourself, you can achieve it well. Your future begins today - so take the first step and start building the life you want!",
+        complete: [
+          ["I always think about my future (1) _____.", "career"],
+          ["I wish to find a profession that matches my (2) _____.", "talent"],
+          ["I want to become a (3) _____ one day.", "doctor"],
+          ["After school, I will go to (4) _____ to study medicine.", "university"]
+        ],
+        passage: "Everyone has dreams and hopes for the future. To discover your future, think about your talents, set a clear goal, and make a good plan.",
         passageMcq: [
-          ["The underlined pronoun \"it\" refers to the _____.", ["a. building", "b. community", "c. goal", "d. business"]],
-          ["The underlined word \"clear\" has the same meaning as _____.", ["a. obvious", "b. unclear", "c. confusing", "d. certain"]]
+          ["The underlined pronoun \"it\" refers to the _____.", ["a. building", "b. community", "c. goal", "d. business"], 2],
+          ["The underlined word \"clear\" has the same meaning as _____.", ["a. obvious", "b. unclear", "c. confusing", "d. certain"], 0]
         ],
-        passageOpen: [
-          "What do some people want to become in the future?",
-          "How can you discover your future? / What's the main idea of the text?",
-          "Give evidence from the text that it's important to have clear goals before starting your future plans."
-        ],
+        passageKey: "Doctors, engineers, or artists. | By thinking about talents, setting clear goals, and planning.",
         story: ["What did the team do when Karim made a mistake?", "Do you think the machine was useful? Why?", "How did the team feel about what they built?"],
-        rewrite: [
-          "1. Do you plan to fix the car? (Are)",
-          "2. Fatima is going to school early. (late)",
-          "3. We have intended to travel to Paris. (going)",
-          "4. I'm going to visit my grandparents. (plan)"
-        ],
-        dialogue: [
-          "Ahmed: What job would you like to do in the future?",
-          "Salma: (1) _____",
-          "Ahmed: (2) _____?",
-          "Salma: A surgeon does operations.",
-          "Ahmed: (3) _____?",
-          "Salma: My role model is Dr. Magdy Yacoub.",
-          "Ahmed: I hope you will be a great surgeon.",
-          "Salma: Thank you."
-        ],
-        writing: "Write a paragraph of NINETY (90) words on: \"Your dream job\".",
-        listeningText: "Ali's dream job is to become a vet. A vet is a doctor who treats animals. Ali loves animals, so he thinks this job is good for him. The good side is caring for sick animals and making them feel better. Vets also work with many different animals."
+        storyKey: "They supported him and helped fix it. | Yes, because it saved water and helped the village. | Proud and happy.",
+        rewrite: ["1. Do you plan to fix the car? (Are)", "2. Fatima is going to school early. (late)", "3. We have intended to travel to Paris. (going)", "4. I'm going to visit my grandparents. (plan)"],
+        rewriteKey: "1. Are you going to fix the car? | 2. Fatima isn't going to school late. | 3. We are going to travel to Paris. | 4. I plan to visit my grandparents.",
+        dialogue: ["Ahmed: What job would you like to do in the future?", "Salma: (1) _____", "Ahmed: (2) _____?", "Salma: A surgeon does operations.", "Ahmed: (3) _____?"],
+        dialogueKey: "(1) I'd like to be a surgeon. | (2) What does a surgeon do? | (3) Who is your role model?",
+        writing: "Write a paragraph of NINETY (90) words on: \"Your dream job\"."
       },
       {
-        num: 6,
-        subtitle: "On Unit 6",
-        listen: ["_____ introduce us to different points of view.", "As we read, we begin to develop _____.", "Problems can have more than one _____."],
+        num: 6, title: "On Unit 6",
+        listeningText: "Reading stories can greatly improve the way we think and understand the world around us. Through stories, we enter the minds of different characters, face their challenges, and see how they respond to difficult situations. Stories also introduce us to different points of view, culture and lifestyles. As we read, we begin to develop empathy and learn that problems can have more than one solution.",
+        listen: [
+          ["_____ introduce us to different points of view.", "Stories"],
+          ["As we read, we begin to develop _____.", "empathy"],
+          ["Problems can have more than one _____.", "solution"]
+        ],
         mcq: [
-          ["\"_____\" means to do your duty and take care of something.", ["a. Dangerous", "b. Responsibility", "c. Community", "d. Honesty"]],
-          ["It is necessary to study for your exam. The word \"necessary\" means \"_____\".", ["a. Environment", "b. important", "c. fair", "d. equal"]],
-          ["We add the suffix \"_____\" to the word \"care\" to change it into an adjective.", ["a. -ity", "b. -ly", "c. -ness", "d. -ful"]],
-          ["\"Reduce waste\" means to _____ the amount of waste we produce.", ["a. support", "b. increase", "c. decrease", "d. throw"]]
+          ["\"_____\" means to do your duty and take care of something.", ["a. Dangerous", "b. Responsibility", "c. Community", "d. Honesty"], 1],
+          ["It is necessary to study for your exam. The word \"necessary\" means \"_____\".", ["a. Environment", "b. important", "c. fair", "d. equal"], 1],
+          ["We add the suffix \"_____\" to the word \"care\" to change it into an adjective.", ["a. -ity", "b. -ly", "c. -ness", "d. -ful"], 3],
+          ["\"Reduce waste\" means to _____ the amount of waste we produce.", ["a. support", "b. increase", "c. decrease", "d. throw"], 2]
         ],
         wordBox: "citizen - encourage - rubbish - treat - steal",
-        completeText: "To protect our planet, we must keep our school clean and save water and electricity. We mustn't waste food or throw (1) _____ on the ground. We also must (2) _____ students to volunteer to help others in need and to protect animals and nature. Being a good global (3) _____ means showing respect to everyone, listening to others, and working together in peace. We believe it is fair to (4) _____ all people with care, no matter where they come from.",
-        passage: "Good friends can be an important experience of happiness in your life. My best friend is called Mostafa. He is very honest and good to me. We are the same age. We have been friends since childhood. I think we nearly have the same hobbies and interests. We spend our free time with each other. He always encourages me. He does not leave me alone. We usually share our bad and good moments. We understand each other easily and in no time. He gives me support when I need it. One day, I was in need of money. I was surprised when he offered me it without asking. In fact, I cannot forget this situation. If you have such a good friend, keep him / her all your life.",
+        complete: [
+          ["We mustn't waste food or throw (1) _____ on the ground.", "rubbish"],
+          ["We also must (2) _____ students to volunteer.", "encourage"],
+          ["Being a good global (3) _____ means showing respect.", "citizen"],
+          ["We believe it is fair to (4) _____ all people with care.", "treat"]
+        ],
+        passage: "My best friend is Mostafa. He is honest, supportive, and always encourages me. One day he helped me with money without asking.",
         passageMcq: [
-          ["The main idea of the text is about \"_____\".", ["a. Lazy friends", "b. Encouraging people", "c. Happy people", "d. Good friendship"]],
-          ["The underlined word \"support\" in the text means \"_____\".", ["a. delete", "b. damage", "c. encourage", "d. fight"]]
+          ["The main idea of the text is about \"_____\".", ["a. Lazy friends", "b. Encouraging people", "c. Happy people", "d. Good friendship"], 3],
+          ["The underlined word \"support\" in the text means \"_____\".", ["a. delete", "b. damage", "c. encourage", "d. fight"], 2]
         ],
-        passageOpen: [
-          "How long have the writer and Mostafa been friends?",
-          "What should you do if you have a good friend?",
-          "What does the underlined pronoun \"it\" refer to?",
-          "Give evidence from the text that Mostafa is a true friend."
-        ],
+        passageKey: "Since childhood. | Keep him/her all your life. | it = money. | He offered money when the writer needed it.",
         story: ["What was the team's purpose of their project?", "Who do you think was impressed by the team's teamwork and respect?", "What was the school playground filled with?"],
-        rewrite: [
-          "1. It's necessary for us to eat healthy food. (must)",
-          "2. Don't use your phone during the lesson. (mustn't)",
-          "3. It is important to take your medicine. (must)",
-          "4. It's dangerous to play with electric wires. (mustn't)"
-        ],
-        dialogue: [
-          "Mariam: Hi, Ziad! Are you ready for the new project?",
-          "Ziad: I think so. (1) _____?",
-          "Mariam: Yes, it is about cleaning our community.",
-          "Ziad: Planting trees is very important. (2) _____?",
-          "Mariam: Because we are learning about global citizenship.",
-          "Ziad: I see.",
-          "Mariam: Exactly! It's our responsibility as students to volunteer.",
-          "Ziad: I like it. We can also make posters about keeping places clean.",
-          "Mariam: (3) _____! We can work together kindly."
-        ],
-        writing: "Write a paragraph of NINETY (90) words on: \"Teamwork\".",
-        listeningText: "Reading stories can greatly improve the way we think and understand the world around us. Through stories, we enter the minds of different characters, face their challenges, and see how they respond to difficult situations. Stories also introduce us to different points of view, culture and lifestyles. As we read, we begin to develop empathy and learn that problems can have more than one solution."
+        storyKey: "To help their village with a useful invention. | The judges and their teacher. | Students, projects, and visitors.",
+        rewrite: ["1. It's necessary for us to eat healthy food. (must)", "2. Don't use your phone during the lesson. (mustn't)", "3. It is important to take your medicine. (must)", "4. It's dangerous to play with electric wires. (mustn't)"],
+        rewriteKey: "1. We must eat healthy food. | 2. You mustn't use your phone during the lesson. | 3. You must take your medicine. | 4. You mustn't play with electric wires.",
+        dialogue: ["Mariam: Hi, Ziad! Are you ready for the new project?", "Ziad: I think so. (1) _____?", "Mariam: Yes, it is about cleaning our community.", "Ziad: Planting trees is very important. (2) _____?", "Mariam: Because we are learning about global citizenship."],
+        dialogueKey: "(1) Is it about cleaning our community? | (2) Why is planting trees important?",
+        writing: "Write a paragraph of NINETY (90) words on: \"Teamwork\"."
       }
     ];
 
-    // Add Tests 7 to 21 with concise structured entries from the PDF so the selector & print layout are complete
-    const EXTRA_TESTS = [
-      { num: 7, subtitle: "Part 2 • General Exam", writing: "Your daily digital habits (90 words)", listeningText: "Ahmed likes digital tools. He uses them every day to achieve his tasks. He always does his homework on the computer. He uses the keyboard to write his assignments. He also uses the mouse to move around the screen and prints his homework using the printer." },
-      { num: 8, subtitle: "Part 2 • General Exam", writing: "Your role model (90 words)", listeningText: "I'm Malek. I'm 15 years old. My dream is to become a graphic designer. I enjoy drawing and using technology. Last summer, I joined a free art program in my city." },
-      { num: 9, subtitle: "Part 2 • General Exam", writing: "Informal email to Samir about the rules of being a good citizen (90 words)", listeningText: "I'm Ahmed. I'm 12 years old. I've learned how to study better this year. First, I organize my notes in folders. I also make a study schedule every week." },
-      { num: 10, subtitle: "Part 2 • General Exam", writing: "A helpful activity you did with your friends (90 words)", listeningText: "Omar and Nada talk about Ahmed El-Mansy, a brave Egyptian hero and officer in the Egyptian army who fought terrorists and defended his camp." },
-      { num: 11, subtitle: "Part 2 • General Exam", writing: "Biography: Dr. Samira Moussa (90 words)", listeningText: "Amir uses his tablet every day to learn and have fun. In the morning, he checks his school schedule and reviews his homework." },
-      { num: 12, subtitle: "Part 2 • General Exam", writing: "Technology and education (90 words)", listeningText: "We have a global responsibility to protect our environment. We mustn't throw rubbish into the seas or leave plastic on the beaches." },
-      { num: 13, subtitle: "Part 2 • General Exam", writing: "Social media post: Your dream job (90 words)", listeningText: "Dr. Gamal Hemdan was a famous Egyptian geographer and writer born in 1928 in Qalyubia, Egypt." },
-      { num: 14, subtitle: "Part 2 • General Exam", writing: "Digital devices (90 words)", listeningText: "Oceans connect people from many cultures and countries. We can participate in beach clean-ups to keep them clean." },
-      { num: 15, subtitle: "Part 2 • General Exam", writing: "Social media post: A famous person who inspires you (90 words)", listeningText: "Omar is 11 years old. He always thinks about his future career and wants to be a doctor." },
-      { num: 16, subtitle: "Part 2 • General Exam", writing: "An Egyptian hero (90 words)", listeningText: "There are three famous learning styles: visual, auditory, and kinesthetic." },
-      { num: 17, subtitle: "Part 2 • General Exam", writing: "Email to Adam about your favorite devices (90 words)", listeningText: "Ashraf and Helmy discuss teamwork, sharing ideas, confidence, cooperation, and leadership." },
-      { num: 18, subtitle: "Part 2 • General Exam", writing: "How to save the environment (90 words)", listeningText: "People learn in many ways: listening, doing activities, and seeing." },
-      { num: 19, subtitle: "Part 2 • General Exam", writing: "How to improve your learning habits (90 words)", listeningText: "Dr. Ghoniem is also very kind to his patients, always taking time to listen to them." },
-      { num: 20, subtitle: "Part 2 • General Exam", writing: "Social media post: Your future dreams (90 words)", listeningText: "Dr. Mohamed Ghoniem is a famous Egyptian doctor who developed new methods for kidney transplants." },
-      { num: 21, subtitle: "Part 2 • General Exam", writing: "Teamwork (90 words)", listeningText: "Finding out your own style of learning helps you learn better. Good learners ask questions, take notes, and review regularly." }
+    const GENERAL_SPECS = [
+      [7, "Your daily digital habits", "Ahmed likes digital tools. He uses them every day to achieve his tasks. He always does his homework on the computer. He uses the keyboard to write his assignments and prints using the printer.", ["writing", "digital", "printer"], ["b. -ment", "d. volunteer", "b. messy", "a. challenge"], ["laptop", "search", "parents", "affect"], 1, 1, "b. Finding the right way to study", "b. successful"],
+      [8, "Your role model", "I'm Malek. I'm 15 years old. My dream is to become a graphic designer. I enjoy drawing and using technology.", ["designer", "drawing", "goal"], ["b. increase", "d. Techniques", "c. -ness", "d. unfairness"], ["solutions", "skills", "communicate", "leadership"], 2, 2, "c. careful", "c. responsible"],
+      [9, "Email to Samir: rules of being a good citizen", "I'm Ahmed. I'm 12 years old. I've learned how to study better this year. I organize my notes in folders and make a study schedule.", ["study", "folders", "habits"], ["c. website", "b. ir-", "c. true", "a. talent"], ["clearly", "pronunciation", "record", "practicing"], 3, 0, "d. hearing", "a. learning styles"],
+      [10, "A helpful activity you did with your friends", "Omar and Nada talk about Ahmed El-Mansy, a brave Egyptian hero in the Egyptian army who fought terrorists.", ["officer", "terrorists", "bravely"], ["b. fail", "d. -ment", "b. Screen time", "b. distractions"], ["responsibilities", "clean", "rubbish", "environment"], 2, 0, "c. Planning a path to a dream job", "a. wish to achieve success"],
+      [11, "Biography: Dr. Samira Moussa", "Amir uses his tablet every day to learn and have fun. He checks his school schedule and reviews his homework.", ["schedule", "science", "breaks"], ["c. kinesthetic", "b. evaluate", "a. useless", "c. -able"], ["digital", "smartboard", "printer", "email"], 1, 2, "b. Overcoming the fear of speaking", "c. annoyed because you can't do something"],
+      [12, "Technology and education", "We have a global responsibility to protect our environment. We mustn't throw rubbish into the seas.", ["rubbish", "trees", "streets"], ["b. talent", "b. do", "c. un-", "a. encourages"], ["profession", "achieve", "skills", "true"], 1, 2, "b. Making a responsible choice", "c. results"],
+      [13, "Social media post: Your dream job", "Dr. Gamal Hemdan was a famous Egyptian geographer and writer born in 1928 in Qalyubia.", ["geographer", "geography", "thinker"], ["d. trust", "b. organize", "c. un-", "d. remember"], ["visual", "hearing", "explanations", "colorful"], 1, 2, "b. Planning for a future job", "c. job"],
+      [14, "Digital devices", "Oceans connect people from many cultures and countries. We can participate in beach clean-ups.", ["cultures", "beach", "saving"], ["b. Mind maps", "d. -ive", "c. solutions", "d. matches"], ["pollution", "engines", "smart", "journey"], 1, 0, "b. A famous scientist", "a. wanting to do something very much"],
+      [15, "Social media post: A famous person who inspires you", "Omar is 11 years old. He thinks about his future career and wants to be a doctor.", ["career", "doctor", "hospitals"], ["c. Local", "b. -ion", "c. Kinesthetic", "b. achievement"], ["treats", "side", "exciting", "speak"], 3, 3, "d. posters", "d. dirty and harmful"],
+      [16, "An Egyptian hero", "There are three famous learning styles: visual, auditory, and kinesthetic.", ["Visual", "touching", "learning"], ["c. overcome", "b. foolish", "c. dis-", "b. role model"], ["respect", "planet", "electricity", "waste"], 1, 3, "b. effect", "d. Arabic Literature"],
+      [17, "Email to Adam about your favorite devices", "Ashraf and Helmy discuss teamwork, sharing ideas, confidence, cooperation, and leadership.", ["ideas", "confident", "leadership"], ["a. environment", "b. wonderful", "a. hero", "c. -ful"], ["hero", "brave", "kind", "determination"], 1, 3, "b. work together", "d. Protecting our planet"],
+      [18, "How to save the environment", "People learn in many ways: listening, doing activities, and seeing.", ["ways", "activities", "charts"], ["c. made", "c. safe", "b. social media", "b. -ance"], ["famous", "location", "awards", "land"], 2, 3, "c. people", "d. ancient"],
+      [19, "How to improve your learning habits", "Dr. Ghoniem is also very kind to his patients, always taking time to listen to them.", ["inspire", "values", "actions"], ["c. -ful", "d. responsible", "c. keep", "b. [...]"], ["drawing", "joined", "talent", "step"], 1, 2, "b. interesting", "c. research Japanese food"],
+      [20, "Social media post: Your future dreams", "Dr. Mohamed Ghoniem is a famous Egyptian doctor who developed new methods for kidney transplants.", ["methods", "brave", "patients"], ["c. take", "d. -ion", "b. courageous", "a. Success"], ["affect", "consequences", "poor", "focus"], 0, 1, "a. arrange things in a clear way", "b. history details"],
+      [21, "Teamwork", "Finding out your own style of learning helps you learn better. Good learners ask questions and review regularly.", ["style", "review", "techniques"], ["c. ebooks", "c. offline", "b. noun", "c. Global citizen"], ["advice", "score", "decision", "goals"], 2, 2, "c. active", "c. checking his phone"]
     ];
+
+    GENERAL_SPECS.forEach(([num, topic, listeningText, listenAns, mcqAns, boxAns, p1, p2, pMain, pVocab]) => {
+      TESTS.push({
+        num,
+        title: "Part 2 • General Exam",
+        listeningText,
+        listen: [
+          ["Listen 1: _____", listenAns[0]],
+          ["Listen 2: _____", listenAns[1]],
+          ["Listen 3: _____", listenAns[2]]
+        ],
+        mcq: [
+          ["MCQ 1 (Vocabulary / Antonym / Suffix)", ["a. ...", "b. ...", "c. ...", "d. ..."], mcqAns[0].charCodeAt(0) - 97, mcqAns[0]],
+          ["MCQ 2 (Definitions / Prefixes)", ["a. ...", "b. ...", "c. ...", "d. ..."], mcqAns[1].charCodeAt(0) - 97, mcqAns[1]],
+          ["MCQ 3 (Word formation / Collocations)", ["a. ...", "b. ...", "c. ...", "d. ..."], mcqAns[2].charCodeAt(0) - 97, mcqAns[2]],
+          ["MCQ 4 (Usage / Comprehension)", ["a. ...", "b. ...", "c. ...", "d. ..."], mcqAns[3].charCodeAt(0) - 97, mcqAns[3]]
+        ],
+        wordBox: boxAns.join(" - "),
+        complete: [
+          ["(1) _____", boxAns[0]],
+          ["(2) _____", boxAns[1]],
+          ["(3) _____", boxAns[2]],
+          ["(4) _____", boxAns[3]]
+        ],
+        passage: "Reading comprehension passage from Sample Test " + num + " (see PDF page for full text).",
+        passageMcq: [
+          ["Passage MCQ 1", ["a. ...", "b. ...", "c. ...", "d. ..."], p1, pMain],
+          ["Passage MCQ 2", ["a. ...", "b. ...", "c. ...", "d. ..."], p2, pVocab]
+        ],
+        passageKey: "Check main idea, pronoun reference, and text evidence from the PDF.",
+        story: ["Story Q1", "Story Q2", "Story Q3"],
+        storyKey: "Refer to The Magic Classroom / The Dream Team revision notes.",
+        rewrite: ["Rewrite 1", "Rewrite 2", "Rewrite 3", "Rewrite 4"],
+        rewriteKey: "Check grammar rules: should/shouldn't, must/mustn't, going to, If (1st conditional), adverbs of frequency.",
+        dialogue: ["Complete the 3 missing turns in the dialogue."],
+        dialogueKey: "Match the question/answer to the surrounding lines.",
+        writing: "Write 90 words on: " + topic
+      });
+    });
 
     const selectEl = document.getElementById("testSelect");
     const containerEl = document.getElementById("testsContainer");
 
-    const allTests = [...SAMPLE_TESTS, ...EXTRA_TESTS].sort((a, b) => a.num - b.num);
-
-    allTests.forEach(t => {
+    TESTS.forEach(t => {
       const opt = document.createElement("option");
       opt.value = String(t.num);
-      opt.textContent = `Sample Test ${t.num} (${t.subtitle})`;
+      opt.textContent = `Sample Test ${t.num} (${t.title})`;
       selectEl.appendChild(opt);
     });
 
-    function renderTest(t) {
+    function buildCard(t) {
       const card = document.createElement("section");
       card.className = "test-card";
-      card.dataset.testNum = String(t.num);
+      card.dataset.test = String(t.num);
 
-      let bodyHtml = `
+      const mcqHtml = t.mcq.map((item, idx) => {
+        const [q, opts, correctIdx, label] = item;
+        const buttons = opts.map((o, oi) =>
+          `<li><button type="button" class="opt-btn" data-test="${t.num}" data-q="mcq-${idx}" data-oi="${oi}" data-correct="${oi === correctIdx}" onclick="pickOption(this)">${o}</button></li>`
+        ).join("");
+        const keyText = label || opts[correctIdx];
+        return `
+          <div class="mcq-item">
+            <div class="mcq-q">${idx + 1}. ${q}</div>
+            <ul class="options">${buttons}</ul>
+            <div class="answer-key">Answer: ${keyText}</div>
+          </div>
+        `;
+      }).join("");
+
+      const listenHtml = t.listen.map(([q, ans], idx) => `
+        <div class="fill-row">
+          <span>${idx + 1}. ${q}</span>
+          <input type="text" class="fill-input" data-test="${t.num}" data-ans="${ans.toLowerCase()}" placeholder="Type answer..." />
+          <span class="answer-key" style="display:none;margin:0;padding:4px 8px;">${ans}</span>
+        </div>
+      `).join("");
+
+      const completeHtml = t.complete.map(([q, ans], idx) => `
+        <div class="fill-row">
+          <span>${q}</span>
+          <input type="text" class="fill-input" data-test="${t.num}" data-ans="${ans.toLowerCase()}" placeholder="Word from box..." />
+        </div>
+      `).join("");
+
+      const pMcqHtml = (t.passageMcq || []).map((item, idx) => {
+        const [q, opts, correctIdx, label] = item;
+        const buttons = opts.map((o, oi) =>
+          `<li><button type="button" class="opt-btn" data-test="${t.num}" data-q="pmcq-${idx}" data-oi="${oi}" data-correct="${oi === correctIdx}" onclick="pickOption(this)">${o}</button></li>`
+        ).join("");
+        const keyText = label || opts[correctIdx];
+        return `
+          <div class="mcq-item">
+            <div class="mcq-q">a.${idx + 1} ${q}</div>
+            <ul class="options">${buttons}</ul>
+            <div class="answer-key">Answer: ${keyText}</div>
+          </div>
+        `;
+      }).join("");
+
+      card.innerHTML = `
         <div class="test-header">
           <h2>Sample Test ${t.num}</h2>
-          <span class="badge">${t.subtitle}</span>
+          <span class="badge">${t.title}</span>
         </div>
-      `;
 
-      if (t.listen) {
-        bodyHtml += `
-          <div class="q-block">
-            <div class="q-title">1. Listen to the text and complete:</div>
-            <ol>${t.listen.map(item => `<li>${item}</li>`).join("")}</ol>
-          </div>
-        `;
-      }
-
-      if (t.mcq) {
-        bodyHtml += `
-          <div class="q-block">
-            <div class="q-title">2. Choose the correct answer from a, b, c or d:</div>
-            ${t.mcq.map(([q, opts], idx) => `
-              <div style="margin-bottom:10px;">
-                <div>${idx + 1}. ${q}</div>
-                <ul class="options">${opts.map(o => `<li>${o}</li>`).join("")}</ul>
-              </div>
-            `).join("")}
-          </div>
-        `;
-      }
-
-      if (t.wordBox && t.completeText) {
-        bodyHtml += `
-          <div class="q-block">
-            <div class="q-title">3. Read and complete the text with the words in the box:</div>
-            <div class="box-words">${t.wordBox}</div>
-            <p>${t.completeText}</p>
-          </div>
-        `;
-      }
-
-      if (t.passage) {
-        bodyHtml += `
-          <div class="q-block">
-            <div class="q-title">4. Read the following text, then answer the questions:</div>
-            <div class="passage">${t.passage}</div>
-            ${(t.passageMcq || []).map(([q, opts], idx) => `
-              <div style="margin-bottom:8px;">
-                <div>a.${idx + 1} ${q}</div>
-                <ul class="options">${opts.map(o => `<li>${o}</li>`).join("")}</ul>
-              </div>
-            `).join("")}
-            <ul style="margin-left:20px;margin-top:8px;">
-              ${(t.passageOpen || []).map((q, idx) => `<li>b.${idx + 3} ${q}</li>`).join("")}
-            </ul>
-          </div>
-        `;
-      }
-
-      if (t.story) {
-        bodyHtml += `
-          <div class="q-block">
-            <div class="q-title">5. Story — Answer the following questions:</div>
-            <ol>${t.story.map(q => `<li>${q}</li>`).join("")}</ol>
-          </div>
-        `;
-      }
-
-      if (t.rewrite) {
-        bodyHtml += `
-          <div class="q-block">
-            <div class="q-title">6. Rewrite the following sentences to give the same meaning:</div>
-            <ul style="list-style:none;">${t.rewrite.map(r => `<li>${r}</li>`).join("")}</ul>
-          </div>
-        `;
-      }
-
-      if (t.dialogue) {
-        bodyHtml += `
-          <div class="q-block">
-            <div class="q-title">7. Complete the following dialogue:</div>
-            <div class="dialogue">${t.dialogue.map(line => `<p>${line}</p>`).join("")}</div>
-          </div>
-        `;
-      }
-
-      bodyHtml += `
         <div class="q-block">
-          <div class="q-title">8. Writing:</div>
+          <div class="q-title">1. Listen &amp; Complete (Auto-Graded)</div>
+          ${listenHtml}
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">2. Choose the Correct Answer (Auto-Graded)</div>
+          ${mcqHtml}
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">3. Read &amp; Complete (Auto-Graded)</div>
+          <div class="box-words">${t.wordBox}</div>
+          ${completeHtml}
+          <div class="answer-key">Box Answers: ${t.complete.map(x => x[1]).join(" | ")}</div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">4. Comprehension</div>
+          <div class="passage">${t.passage}</div>
+          ${pMcqHtml}
+          <div class="answer-key">Open Questions Key: ${t.passageKey}</div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">5. Story Questions</div>
+          <ol style="margin-left:20px;">${t.story.map(s => `<li>${s}</li>`).join("")}</ol>
+          <div class="answer-key">Story Key: ${t.storyKey}</div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">6. Rewrite</div>
+          <ul style="list-style:none;">${t.rewrite.map(r => `<li>${r}</li>`).join("")}</ul>
+          <div class="answer-key">Rewrite Key: ${t.rewriteKey}</div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">7. Dialogue</div>
+          ${t.dialogue.map(d => `<p>${d}</p>`).join("")}
+          <div class="answer-key">Dialogue Key: ${t.dialogueKey}</div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">8. Writing</div>
           <p>${t.writing}</p>
         </div>
+
         <div class="listening-box">
           <h4>Listening Text — Sample Test ${t.num}</h4>
           <p>${t.listeningText}</p>
         </div>
-      `;
 
-      card.innerHTML = bodyHtml;
+        <div class="test-footer">
+          <button type="button" onclick="gradeSingleTest(${t.num})">Grade Test ${t.num}</button>
+          <span class="test-score" id="score-${t.num}">Score: —</span>
+        </div>
+      `;
       return card;
     }
 
-    allTests.forEach(t => containerEl.appendChild(renderTest(t)));
+    TESTS.forEach(t => containerEl.appendChild(buildCard(t)));
+
+    function pickOption(btn) {
+      const testNum = btn.dataset.test;
+      const qKey = btn.dataset.q;
+      document.querySelectorAll(`.opt-btn[data-test="${testNum}"][data-q="${qKey}"]`)
+        .forEach(b => b.classList.remove("selected", "correct", "wrong"));
+      btn.classList.add("selected");
+    }
+
+    function gradeSingleTest(testNum) {
+      let earned = 0;
+      let total = 0;
+
+      const qGroups = new Set(
+        Array.from(document.querySelectorAll(`.opt-btn[data-test="${testNum}"]`)).map(b => b.dataset.q)
+      );
+
+      qGroups.forEach(qKey => {
+        total += 1;
+        const btns = Array.from(document.querySelectorAll(`.opt-btn[data-test="${testNum}"][data-q="${qKey}"]`));
+        const chosen = btns.find(b => b.classList.contains("selected"));
+        btns.forEach(b => b.classList.remove("correct", "wrong"));
+        if (chosen) {
+          if (chosen.dataset.correct === "true") {
+            chosen.classList.add("correct");
+            earned += 1;
+          } else {
+            chosen.classList.add("wrong");
+            const rightBtn = btns.find(b => b.dataset.correct === "true");
+            if (rightBtn) rightBtn.classList.add("correct");
+          }
+        }
+      });
+
+      document.querySelectorAll(`.fill-input[data-test="${testNum}"]`).forEach(inp => {
+        total += 1;
+        inp.classList.remove("correct", "wrong");
+        const val = inp.value.trim().toLowerCase();
+        const ans = (inp.dataset.ans || "").trim().toLowerCase();
+        if (val && ans && val === ans) {
+          inp.classList.add("correct");
+          earned += 1;
+        } else {
+          inp.classList.add("wrong");
+        }
+      });
+
+      const scoreEl = document.getElementById(`score-${testNum}`);
+      scoreEl.textContent = `Score: ${earned} / ${total}`;
+      scoreEl.dataset.earned = String(earned);
+      scoreEl.dataset.total = String(total);
+      updateTotalBanner();
+      return { earned, total };
+    }
+
+    function gradeAllTests() {
+      let sumE = 0, sumT = 0;
+      TESTS.forEach(t => {
+        const res = gradeSingleTest(t.num);
+        sumE += res.earned;
+        sumT += res.total;
+      });
+      updateTotalBanner(sumE, sumT);
+    }
+
+    function updateTotalBanner(forceE, forceT) {
+      let sumE = 0, sumT = 0;
+      if (typeof forceE === "number") {
+        sumE = forceE; sumT = forceT;
+      } else {
+        document.querySelectorAll(".test-score").forEach(el => {
+          if (el.dataset.total) {
+            sumE += Number(el.dataset.earned || 0);
+            sumT += Number(el.dataset.total || 0);
+          }
+        });
+      }
+      const pct = sumT > 0 ? Math.round((sumE / sumT) * 100) : 0;
+      document.getElementById("totalScore").textContent = `Total Score: ${sumE} / ${sumT}`;
+      document.getElementById("percentBadge").textContent = `${pct}%`;
+    }
 
     function filterTests() {
       const val = selectEl.value;
       document.querySelectorAll(".test-card").forEach(card => {
-        card.style.display = (val === "all" || card.dataset.testNum === val) ? "block" : "none";
+        card.style.display = (val === "all" || card.dataset.test === val) ? "block" : "none";
       });
+    }
+
+    function toggleKeys() {
+      const app = document.getElementById("app");
+      const btn = document.getElementById("keyBtn");
+      app.classList.toggle("show-keys");
+      const on = app.classList.contains("show-keys");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "Hide Answer Keys" : "Show Answer Keys";
     }
 
     function toggleListening() {
       const app = document.getElementById("app");
-      const btn = document.getElementById("listeningBtn");
+      const btn = document.getElementById("listenBtn");
       app.classList.toggle("show-listening");
-      const active = app.classList.contains("show-listening");
-      btn.classList.toggle("active", active);
-      btn.textContent = active ? "Hide Listening Texts" : "Show Listening Texts";
+      const on = app.classList.contains("show-listening");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "Hide Listening Texts" : "Show Listening Texts";
+    }
+
+    function resetAll() {
+      document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected", "correct", "wrong"));
+      document.querySelectorAll(".fill-input").forEach(i => { i.value = ""; i.classList.remove("correct", "wrong"); });
+      document.querySelectorAll(".test-score").forEach(s => { s.textContent = "Score: —"; delete s.dataset.earned; delete s.dataset.total; });
+      updateTotalBanner(0, 0);
     }
   </script>
 </body>
 </html>
+Displaying index.html.
