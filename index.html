@@ -5,71 +5,119 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>اختبارات المعاصر أولى إعدادي (1–21)</title>
   <style>
-    body { font-family: Arial, sans-serif; background: <#f4f6f9; color: #111; margin: 0; padding: 16px; }
+    :root {
+      --bg-main: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --option-bg: #0f172a;
+      --option-hover: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      margin: 0;
+      padding: 16px;
+    }
     .wrap { max-width: 980px; margin: auto; }
-    h1 { margin: 0 0 12px; font-size: 22px; color:#0f4c81; }
+    h1 { margin: 0 0 14px; font-size: 22px; color: var(--accent); }
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .tab { border: 1px solid #cbd5e1; background: #fff; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .tab.active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
-    .test-panel { display: none; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; }
+    .tab {
+      border: 1px solid var(--card-border);
+      background: var(--option-bg);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+    .tab:hover { background: var(--option-hover); border-color: var(--accent); }
+    .tab.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .test-panel {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px;
+    }
     .test-panel.active { display: block; }
-    .bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px; }
-    .bar h2 { margin: 0; font-size: 19px; }
-    .bar button { background: #0f4c81; color: #fff; border: 0; padding: 7px 12px; border-radius: 6px; cursor: pointer; }
-    .listen { display: none; background: #fef9c3; border: 1px solid #eab308; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; direction: ltr; text-align: left; }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .bar h2 { margin: 0; font-size: 19px; color: var(--text-main); }
+    .bar button {
+      background: var(--accent);
+      color: #0f172a;
+      border: 0;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .bar button:hover { background: var(--accent-hover); color: #fff; }
+    .listen {
+      display: none;
+      background: #fef9c3;
+      color: #111827;
+      border: 1px solid #eab308;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      direction: ltr;
+      text-align: left;
+    }
     .listen.show { display: block; }
-    .exam-text { white-space: pre-wrap; direction: ltr; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px; border-radius: 8px; font-family: "Courier New", monospace; font-size: 14px; line-height: 1.55; }
+    .exam-text {
+      white-space: pre-wrap;
+      direction: ltr;
+      text-align: left;
+      background: var(--option-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      padding: 14px;
+      border-radius: 10px;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+      line-height: 1.6;
+    }
     .notes { margin-top: 14px; }
-    textarea { width: 100%; min-height: 110px; margin-top: 6px; padding: 10px; border: 1px solid #94a3b8; border-radius: 8px; direction: ltr; text-align: left; font-family: Arial, sans-serif; }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      margin-top: 6px;
+      padding: 10px;
+      background: var(--option-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      direction: ltr;
+      text-align: left;
+      font-family: Arial, sans-serif;
+    }
   </style>
-  : </root>>
-  --<bg-main: #0f172a;
-  --<card-bg: #1e293b;
-  --<card-border: #334155;
-  --<text-main: #f8fafc;
-  --<accent: #38bdf8;
-  --<accent-hover: #0284c7;
-  --<option-bg: #0f172a;
-  --<option-hover: #1d4ed8;>
- <body></body> {
-  <background></background>: var(--bg-main) !important;
-  <color></color>: var(--text-main) !important;
-  <font-family: system-ui, -apple-system, sans-serif;
-.</card, .question-box>, .quiz-box, .container, section, article,
-[<class*="card"], [class*="box"], [class*="quiz"], [class*="question"] {
- < /background-color: var(--card-bg) !important;
- < color: var(--text-main) !important;
- < /border: 1px solid var(--card-border) !important;
-  <border-radius: 12px;
-<button, .btn, input[type="button"], input[type="submit"],
-<label, .option, [class*="option"], [class*="choice"] {
-  <background-color: var(--option-bg) !important;
-  <color: var(--text-main) !important;
-  <border: 1px solid var(--card-border) !important;
-  <border-radius: 8px;
-  <transition: 0.2s ease;
-<button:hover, .btn:hover, label:hover,
-</option:hover<, [class*="option"]:hover, [class*="choice"]:hover {
-  </background-color: var(--option-hover) !important;
-  /<border-color: var(--accent) !important;
-}
-<button[type="submit"], .submit-btn, .next-btn, .start-btn {
-  <background-color: var(--accent) !important;
- < color: #0f172a !important;
-  <font-weight: 700;/>
-</<head>
+</head>
 <body>
   <div class="wrap">
-    <h1>اختبارات المعاصر — الصف الأول الإعدادى>/(1–21)</h1>
+    <h1>اختبارات المعاصر — الصف الأول الإعدادي (1–21)</h1>
     <div class="tabs"><button type="button" class="tab active" onclick="showTest(1, this)">Test 1</button><button type="button" class="tab" onclick="showTest(2, this)">Test 2</button><button type="button" class="tab" onclick="showTest(3, this)">Test 3</button><button type="button" class="tab" onclick="showTest(4, this)">Test 4</button><button type="button" class="tab" onclick="showTest(5, this)">Test 5</button><button type="button" class="tab" onclick="showTest(6, this)">Test 6</button><button type="button" class="tab" onclick="showTest(7, this)">Test 7</button><button type="button" class="tab" onclick="showTest(8, this)">Test 8</button><button type="button" class="tab" onclick="showTest(9, this)">Test 9</button><button type="button" class="tab" onclick="showTest(10, this)">Test 10</button><button type="button" class="tab" onclick="showTest(11, this)">Test 11</button><button type="button" class="tab" onclick="showTest(12, this)">Test 12</button><button type="button" class="tab" onclick="showTest(13, this)">Test 13</button><button type="button" class="tab" onclick="showTest(14, this)">Test 14</button><button type="button" class="tab" onclick="showTest(15, this)">Test 15</button><button type="button" class="tab" onclick="showTest(16, this)">Test 16</button><button type="button" class="tab" onclick="showTest(17, this)">Test 17</button><button type="button" class="tab" onclick="showTest(18, this)">Test 18</button><button type="button" class="tab" onclick="showTest(19, this)">Test 19</button><button type="button" class="tab" onclick="showTest(20, this)">Test 20</button><button type="button" class="tab" onclick="showTest(21, this)">Test 21</button></div>
     <section class="test-panel active" id="test-1">
       <div class="bar">
-        <h2><Sample Test 1</h2>
+        <h2>Sample Test 1</h2>
         <button type="button" onclick="toggleListen(1)">نص الاستماع</button>
       </div>
       <div class="listen" id="listen-1"><strong>Listening Text:</strong> Basant is thirteen years old. She loves digital life. She uses her smartphone to send funny pictures to her friends. She spends three hours on her tablet. She uses social media to chat with her friends. She enjoys using all digital devices.</div>
       <pre class="exam-text">
-1 <Listen to the text and complete. استمع إلى معلمك وأكمل
+1 Listen to the text and complete. استمع إلى معلمك وأكمل
 1. Basant loves ............. life.
 2. She spends three hours on her ..............
 3. She uses social media to ............. with her friends.
@@ -78,8 +126,8 @@
 a. –our b. –ive c. –er d. –ness
 2. The antonym of the word &quot;safe&quot; is &quot;................ &quot;.
 a. correct b. smart c. colorful d. dangerous
-3. A/An ................ <is an interactive board used in classrooms for teaching lessons.
-a. <smartboard b. screen time c. night mode d. social media
+3. A/An ................ is an interactive board used in classrooms for teaching lessons.
+a. smartboard b. screen time c. night mode d. social media
 4. I need to ................ my screen time because it affects my sleep badly.
 a. create b. reduce c. increase d. support
 3 Read and complete the text with the words in the box :
@@ -152,15 +200,14 @@ Subject
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-        <section class="test-panel" id="test-2">
+    </section><section class="test-panel" id="test-2">
       <div class="bar">
         <h2>Sample Test 2</h2>
         <button type="button" onclick="toggleListen(2)">نص الاستماع</button>
       </div>
       <div class="listen" id="listen-2"><strong>Listening Text:</strong> I am Yara. I study in my room every evening because it&#x27;s quiet and comfortable. I begin with a to-do list to plan my tasks. Then I spend 30 minutes reviewing my notes. I use colorful folders to keep my subjects organized.</div>
       <pre class="exam-text">Sample Test 2 On Unit 2 نصوص الاستماع
-4.< What does the underlined pronoun &quot;She&quot; refer to ?
+4. What does the underlined pronoun &quot;She&quot; refer to ?
 ........................................................................................................................................................................................
 5. How many classmates worked with Sara in the group?
 ........................................................................................................................................................................................
@@ -202,15 +249,14 @@ Ahmed : Twice a week.
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-        <section class="test-panel" id="test-3">
+    </section><section class="test-panel" id="test-3">
       <div class="bar">
         <h2>Sample Test 3</h2>
         <button type="button" onclick="toggleListen(3)">نص الاستماع</button>
       </div>
       <div class="listen" id="listen-3"><strong>Listening Text:</strong> Dr. Samira Moussa was a true hero. She always wanted to help her community. She was born in Egypt in 1917. She showed great love for science. She was determined to study physics. She was one of the first Egyptian women to get a PhD in Atomic Radiation. She is a great role model for many people.</div>
       <pre class="exam-text">Sample Test 3 On Unit 3 نصوص الاستماع
-<1< Listen to the text and complete.استمع إلى معلمك واكمل
+1 Listen to the text and complete.استمع إلى معلمك واكمل
 1. Dr. Samira showed great love for ............. .
 2. Dr. Smaira was ............. to study physics.
 3. She is a great role ............. for many people.
@@ -289,23 +335,23 @@ Mohamed : You&#x27;re right, we alll should learn how to protect our country.
 MustMust -- Know VocabularyKnow Vocabularyمفردات يجب معرفتها - كن جاهز لأى سؤال11
 UNLOCK THE EXAM:
 Exam core VocabularyExam core Vocabulary1المفردات اللغوية الأساسية موضع الامتحان (كما وردت فى كتاب الطالب
-decision (n) قرارwise (adj) <حكيم / عاقل
-<close friend (n) صديق حميمrace (n) سباق
-behave (d) (v) يتصرف / يسلكinjured<(adj)مصاب
-<negative (adj) سلبىtraining (n) تدريب
-promise (d) (v) , (n) يعد / وعدtough<(adj) صعب / قاس
-</close>consequences>(n)< عواقب /< نتائجfoolish (adj)< أحمق
-<smart choice اختیار ذکیcoach (n) مدرب
+decision (n) قرارwise (adj) حكيم / عاقل
+close friend (n) صديق حميمrace (n) سباق
+behave (d) (v) يتصرف / يسلكinjured(adj)مصاب
+negative (adj) سلبىtraining (n) تدريب
+promise (d) (v) , (n) يعد / وعدtough(adj) صعب / قاس
+</close>consequences>(n) عواقب / نتائجfoolish (adj) أحمق
+smart choice اختیار ذکیcoach (n) مدرب
 skip (ped) (v) يتخطىproblem-solving حل المشكلات
 responsible (adj) مسئولinfluence (n) تأثير
 evaluate (d) (v) يقيمrecover (ed) (v) يُشفى / يتعافى
-<sides (n) جوانبrisk (n) مخاطرة
+sides (n) جوانبrisk (n) مخاطرة
 positive (adj) إيجابىeffectively (adv) بفاعلية
 injury (n) إصابةemotion (n) عاطفة
 benefit (ed) (v) , (n) يُفيد - فائدةemphasis (n) تأكيد
 harmful (adj) ضار ، مُؤذٍstressed (adj) مضغوط
 affect (ed) (v) يؤثر عdisplay (ed) (v) يعرض / يُظهِر
-<DefinitionsDefinitions2التعريفات
+DefinitionsDefinitions2التعريفات
 decision a choice you can make قرار
 evaluate to think carefully before deciding يُقيّم
 positive a good or helpful result إيجابى
@@ -313,21 +359,20 @@ negative bad or harmful سلبى
 responsible to act with care and think of others مسئول
 consequence the result or effect of an action نتيجة
 benefit to be useful to someone يُفيد / يستفيد
-<careless not caring about your actions مهمل
+careless not caring about your actions مهمل
 goal something you want to achieve هدف</pre>
       <div class="notes">
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-        <section class="test-panel" id="test-4">
+    </section><section class="test-panel" id="test-4">
       <div class="bar">
         <h2>Sample Test 4</h2>
         <button type="button" onclick="toggleListen(4)">نص الاستماع</button>
       </div>
       <div class="listen" id="listen-4"><strong>Listening Text:</strong> Last Monday was Amir&#x27;s birthday. He was excited about his birthday. He planned a small birthday party after school. He invited eight close friends to the party. Amir faced a difficult decision, but he was wise and solved the problem.</div>
       <pre class="exam-text">Sample Test 4 On Unit 4 نصوص الاستماع
-b.< Answer the following questions :
+b. Answer the following questions :
 3. What is the main idea of the text ?
 ........................................................................................................................................................................................
 4. Why was the teacher proud ? 
@@ -371,17 +416,17 @@ MustMust -- Know VocabularyKnow Vocabularyمفردات يجب معرفتها - �
 UNLOCK THE EXAM:
 Exam core VocabularyExam core Vocabulary1المفردات اللغوية الأساسية موضع الامتحان (كما وردت فى كتاب الطالب
 advertisement (n) إعلانpath (n) مسار / ممر
-<effort (n) مجهودgraduate (d) (v) يتخرج
+effort (n) مجهودgraduate (d) (v) يتخرج
 future career path مسار الحياة المهنية المستقبليةcareer plan خطة مهنية
 astronauts (n) رواد فضاءmatch (ed) (v) يلائم / يُناسب
-<ambition (n) طموحuniversity (n) جامعة
+ambition (n) طموحuniversity (n) جامعة
 opportunities (n) فرصengineering (n) هندسة
-reality (n) حقيقة / واقع<communication(n)<تواصل / اتصال
-<mention (ed) (v) يذكرdesign buildings يُصمم مبانى
+reality (n) حقيقة / واقعcommunication(n)تواصل / اتصال
+mention (ed) (v) يذكرdesign buildings يُصمم مبانى
 talent (n) موهبةowner (n) مالك
-passion (n)<شغف / <عاطفه تجاه شئ<prediction (n) تنبؤ
-profession (n) <مهنة  وظيفةcourse>(n)<دورة تدريبية
-<DefinitionsDefinitions2التعريفات
+passion (n)شغف / عاطفه تجاه شئprediction (n) تنبؤ
+profession (n) مهنة  وظيفةcourse>(n)دورة تدريبية
+DefinitionsDefinitions2التعريفات
 talent natural skill or ability موهبة
 effort trying hard to do something جهد
 goal something you want to achieve هدف
@@ -403,16 +448,15 @@ come true يتحققmake money يكسب مال</pre>
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-5">
+    </section><section class="test-panel" id="test-5">
       <div class="bar">
-        <h2><Sample Test 5</h2>
+        <h2>Sample Test 5</h2>
         <button type="button" onclick="toggleListen(5)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-5"><strong>< Text:</strong> Ali&#x27;s <dream job is to become a vet. A vet is a doctor who treats animals. Ali loves animals, so he thinks this job is good for him. The good side is caring for sick animals and making them feel better. Vets also work with many different animals.</div>
-      <pre class="exam-text"><Sample Test 5 On Unit 5 نصوص الاستماع
-1     < listen to the text and complete. استمع إلى معلمك وأكمل
+      <div class="listen" id="listen-5"><strong>Listening Text:</strong> Ali&#x27;s dream job is to become a vet. A vet is a doctor who treats animals. Ali loves animals, so he thinks this job is good for him. The good side is caring for sick animals and making them feel better. Vets also work with many different animals.</div>
+      <pre class="exam-text">Sample Test 5 On Unit 5 نصوص الاستماع
+فى نهاية الكتاب
+1 Listen to the text and complete. استمع إلى معلمك وأكمل
 1. A vet is a doctor who ................ animals.
 2. Ali loves ................ .
 3. ................ work with many different animals.
@@ -424,7 +468,7 @@ a. feel b. full c. fail d. fill
 3. &quot;............. &quot; means a strong hope for something.
 a. Wish b. Sleep c. Exercise d. Test
 4. The suffix &quot;-ed&quot; changes the verb &quot;disappoint&quot; into a/an &quot;............. &quot; .
-a.< adverb b. noun c. adjective d. verb
+a. adverb b. noun c. adjective d. verb
 3 Read and complete the text with the words in the box :
 career – university – doctor – teacher – talent
 I am Mazen. I always think about my future (1) ................ . I wish to find 
@@ -490,15 +534,16 @@ Salma : Thank you.
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </<section>
-        <section class="test-panel" id="test-6">
+    </section><section class="test-panel" id="test-6">
       <div class="bar">
-        <h2><Sample Test 6</h2>
+        <h2>Sample Test 6</h2>
         <button type="button" onclick="toggleListen(6)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-6"><strong><Listening Text:</<strong> <Reading stories can greatly improve the way we think and understand the world around us. Through stories, we enter the minds of different characters, face their challenges, and see how they respond to difficult situations. Stories also introduce us to different points of view, culture and lifestyles. As we read, we begin to develop empathy and learn that problems can have more than one solution. PartPart 12</div>
-      <pre class="exam-text"><Sample Test 6 On Unit 6 نصوص الاستماع
-2. <The underlined word &quot;support&quot; in the text means &quot;............. &quot; .
+      <div class="listen" id="listen-6"><strong>Listening Text:</strong> Reading stories can greatly improve the way we think and understand the world around us. Through stories, we enter the minds of different characters, face their challenges, and see how they respond to difficult situations. Stories also introduce us to different points of view, culture and lifestyles. As we read, we begin to develop empathy and learn that problems can have more than one solution. PartPart 12</div>
+      <pre class="exam-text">Sample Test 6 On Unit 6 نصوص الاستماع
+فى نهاية الكتاب
+49
+2. The underlined word &quot;support&quot; in the text means &quot;............. &quot; .
 a. delete b. damage c. encourage d. fight
 b. Answer the following questions :
 3. How long have the writer and Mostapha been friends ? 
@@ -544,14 +589,13 @@ Mariam : (3) ............................................... ! We can work toget
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </<section>
-        <section class="test-panel" id="test-7">
+    </section><section class="test-panel" id="test-7">
       <div class="bar">
-        <h2><Sample Test 7</<h2>
+        <h2>Sample Test 7</h2>
         <button type="button" onclick="toggleListen(7)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-7"><strong><Listening Text:</<strong> <Ahmed likes digital tools. He uses them every day to achieve his tasks. He always does his homework on the computer. He uses the keyboard to write his assignments. It’s used for writing and typing. He also uses the mouse to move around the screen. He can also print his homework using the printer.</div>
-      <pre class="exam-text"><Sample Test 7
+      <div class="listen" id="listen-7"><strong>Listening Text:</strong> Ahmed likes digital tools. He uses them every day to achieve his tasks. He always does his homework on the computer. He uses the keyboard to write his assignments. It’s used for writing and typing. He also uses the mouse to move around the screen. He can also print his homework using the printer.</div>
+      <pre class="exam-text">Sample Test 7
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
 1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. Ahmed likes ............... tools.
@@ -592,6 +636,10 @@ a. useless b. successful c. simple d. expensive
 b . Answer the following questions:
 3. What did Amira discover after taking a quiz?
 ........................................................................................................................................................................................
+نصوص الاستماع فى نهاية الكتاب
+66
+2
+PART
 4. What does the underlined pronoun &quot;them&quot; refer to?
 ........................................................................................................................................................................................
 5. Why do you think it is important for students to know their learning style?
@@ -602,12 +650,12 @@ b . Answer the following questions:
 Answer the following questions:
 1. What was the role of Zain in building the machine?
 ........................................................................................................................................................................................
-2. What do you think makes a good team leader?
+2. What do you think makes a good team leader ?
 ........................................................................................................................................................................................
-3. What did the team build? 
+3. What did the team build ? 
 ........................................................................................................................................................................................
-6. Rewrite the following sentences to give the same meaning:
-1. Don&#x27;t use your phone in class. (mustn’t)
+6 Rewrite the following sentences to give the same meaning:
+1. Don&#x27;t use your phone in the class. (mustn’t)
 ...............................................................................................................................................................................................
 2. I helped my grandma with cooking two days ago. (last)
 ...............................................................................................................................................................................................
@@ -617,16 +665,16 @@ Answer the following questions:
 ...............................................................................................................................................................................................
 7 Complete the following dialogue:
 Sara and Ali are talking about their future dreams.
-Sara: What are you going to be when you grow up, Ali?
+Sara : What are you going to be when you grow up, Ali?
 Ali : (1) ...................................................... . I love designing buildings.
-Sara: What are you going to do to join the Faculty of Engineering?
-Ali: I&#x27;m going to study maths and science very hard to get into the Faculty 
+Sara : What are you going to do to join into the Faculty of Engineering ?
+Ali : I&#x27;m going to study maths and science very hard to get into the Faculty 
 of Engineering.
-Sara: That&#x27;s a great plan.
-Ali : (2) ......................................................?
-Sara: I&#x27;m going to be a vet. I want to help sick animals.
-Ali: That&#x27;s very kind of you. (3) ......................................................?
-Sara: I&#x27;m going to volunteer at an animal shelter to get some experience.
+Sara : That&#x27;s a great plan.
+Ali : (2) ...................................................... ?
+Sara : I&#x27;m going to be a vet. I want to help sick animals .
+Ali : That&#x27;s very kind of you. (3) ...................................................... ?
+Sara : I&#x27;m going to volunteer at an animal shelter to get some experience.
 8 Write a paragraph of NINETY (90) words on:
 &quot;Your daily digital habits&quot;
 .....................................................................................................................................................................................................
@@ -635,17 +683,15 @@ Sara: I&#x27;m going to volunteer at an animal shelter to get some experience.
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-8">
+    </section><section class="test-panel" id="test-8">
       <div class="bar">
         <h2>Sample Test 8</h2>
         <button type="button" onclick="toggleListen(8)">نص الاستماع</button>
       </div>
       <div class="listen" id="listen-8"><strong>Listening Text:</strong> I’m Malek. I’m 15 years old. My dream is to become a graphic designer. I enjoy drawing and using technology. Last summer, I joined a free art program in my city. It was hard work, but I learned a lot. My teacher said I have a real talent, and that gave me more confidence. I set a new goal to design my own website.</div>
       <pre class="exam-text">Sample Test 8
-ا<ختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة<<>
-1 <Listen to the text and complete :استمع إلى معلمك واكمل
+اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
+1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. Malek&#x27;s dream is to become a graphic ............... .
 2. Malek enjoys ............... and using technology.
 3. Malek sets a new ............... to design his own website.
@@ -740,22 +786,20 @@ Hany : You&#x27;re right.
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-9">
+    </section><section class="test-panel" id="test-9">
       <div class="bar">
-        <h2><Sample Test 9</h2>
+        <h2>Sample Test 9</h2>
         <button type="button" onclick="toggleListen(9)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-9"><strong>Listening Text:</strong> I&#x27;<m Ahmed. I&#x27;m12 years old. I&#x27;ve learned how to study better this year. First, I organize my notes in folders so I can find them easily. I also make a study schedule every week. This helps me focus on one subject at a time. My teacher says good study habits are important for success. Listening Textsنصوص الإستماع 97</div>
-      <pre class="exam-text"><Sample Test 9
-<اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
+      <div class="listen" id="listen-9"><strong>Listening Text:</strong> I&#x27;m Ahmed. I&#x27;m12 years old. I&#x27;ve learned how to study better this year. First, I organize my notes in folders so I can find them easily. I also make a study schedule every week. This helps me focus on one subject at a time. My teacher says good study habits are important for success. Listening Textsنصوص الإستماع 97</div>
+      <pre class="exam-text">Sample Test 9
+اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
 1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. Ahmed has learned how to ............... better this year.
 2. Ahmed organizes his notes in ............... .
 3. Good study ............... are important for success.
 2 Choose the correct answer from a, b, c or d:
-1. <A/An ...............< is a page on the internet that gives information or lets you do 
+1. A/An ............... is a page on the internet that gives information or lets you do 
 things online.
 a. smartboard b. mind map c. website d. role model
 2. The prefix &quot; ............ &quot; can form the antonym of the word &quot;responsible&quot; .
@@ -848,17 +892,15 @@ Subject
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-10">
+    </section><section class="test-panel" id="test-10">
       <div class="bar">
         <h2>Sample Test 10</h2>
         <button type="button" onclick="toggleListen(10)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-10"><strong>Listening Text:</strong> <Omar : Hi, Nada. Do you know Ahmed El-Mansy ? Nada : Yes, of course. He is a brave Egyptian hero. Omar : What was his job ? Nada : He was an officer in the Egyptian army. Omar : What did he do for Egypt ? Nada : He fought the terrorists and protected our country. Omar : How did he and his soldiers fight ? Nada : They defended their camp bravely and did not give up during the attack. Omar : That is very brave! Did he save any soldiers ? Nada : Yes, he helped and saved many soldiers before he died.</div>
-      <pre class="exam-text"><Sample Test 10
-<اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة<
-1 <Listen to the text and complete :استمع إلى معلمك واكمل
+      <div class="listen" id="listen-10"><strong>Listening Text:</strong> Omar : Hi, Nada. Do you know Ahmed El-Mansy ? Nada : Yes, of course. He is a brave Egyptian hero. Omar : What was his job ? Nada : He was an officer in the Egyptian army. Omar : What did he do for Egypt ? Nada : He fought the terrorists and protected our country. Omar : How did he and his soldiers fight ? Nada : They defended their camp bravely and did not give up during the attack. Omar : That is very brave! Did he save any soldiers ? Nada : Yes, he helped and saved many soldiers before he died.</div>
+      <pre class="exam-text">Sample Test 10
+اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
+1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. Ahmed El-Mansy is a brave Egyptian ................ .
 2. Ahmed El-Mansy fought the ................ and protected our country.
 3. Ahmed El-Mansy and his soldiers defended their camp ................ .
@@ -946,23 +988,21 @@ Basem : They can work on designing better products to help people in daily life.
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-11">
+    </section><section class="test-panel" id="test-11">
       <div class="bar">
-        <h2><Sample Test 11</h2>
+        <h2>Sample Test 11</h2>
         <button type="button" onclick="toggleListen(11)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-11"><strong>Listening Text:</strong> <Amir uses his tablet every day to learn and have fun. In the morning, he checks his school schedule and reviews his homework. During the day, he watches short videos that help him understand science topics. After finishing his tasks, he plays games or chats with friends online. His parents remind him to take breaks and not use the screen for too long.</div>
-      <pre class="exam-text"><Sample Test 11
+      <div class="listen" id="listen-11"><strong>Listening Text:</strong> Amir uses his tablet every day to learn and have fun. In the morning, he checks his school schedule and reviews his homework. During the day, he watches short videos that help him understand science topics. After finishing his tasks, he plays games or chats with friends online. His parents remind him to take breaks and not use the screen for too long.</div>
+      <pre class="exam-text">Sample Test 11
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
-1 <Listen to the text and complete :استمع إلى معلمك واكمل
+1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. In the morning, Amir checks his school ............... .
 2. During the day, Amir watches short videos that help him understand 
 ............... topics.
 3. Amir&#x27;s parents remind him to take ............... .
 2 Choose the correct answer from a, b, c or d:
-1. A/An .............. <learner learns best by doing activities and moving.
+1. A/An .............. learner learns best by doing activities and moving.
 a. digital b. auditory c. kinesthetic d. visual
 2. To .................. is to think carefully before deciding.
 a. lose b. evaluate c. skip d. forget
@@ -974,7 +1014,7 @@ a. -ness b. -ion c. -able d. -ful
 headphones - email - digital - smartboard - printer
 Technology is amazing and it helps people in their daily life. Every day, I use 
 (1) ............................ devices to help me study. My teacher uses a/an (2) ............................ in 
-<class to show us pictures. At home, my sister uses her (3) ............................ to print her 
+class to show us pictures. At home, my sister uses her (3) ............................ to print her 
 homework. When my brother wants to send a message to his friend in another 
 country, he writes an (4) ............................ .
 4 Read the following text, then answer the questions:
@@ -1050,17 +1090,15 @@ Noha : (4) ...................................................... ! He won many.
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-12">
+    </section><section class="test-panel" id="test-12">
       <div class="bar">
         <h2>Sample Test 12</h2>
         <button type="button" onclick="toggleListen(12)">نص الاستماع</button>
       </div>
       <div class="listen" id="listen-12"><strong>Listening Text:</strong> We have a global responsibility to protect our environment. We mustn&#x27;t throw rubbish into the seas or leave plastic on the beaches to help sea animals. Water pollution has a terrible impact on sea life and water quality. We should encourage people to plant more trees. Students should keep their schools and streets clean.</div>
-      <pre class="exam-text"><Sample Test 12
+      <pre class="exam-text">Sample Test 12
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
-1 <Listen to the text and complete :استمع إلى معلمك واكمل
+1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. We mustn&#x27;t throw ................ into the seas.
 2. We should encourage people to plant more ................ .
 3. Students should keep their schools and ................ clean.
@@ -1142,20 +1180,18 @@ Adel : I learned to be careful next time.
 “Technology and education”
 .............................................................................................................................................................................. .......................
 ................................... ................................................................................................................................................. .................
-</<pre>
+</pre>
       <div class="notes">
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-13">
+    </section><section class="test-panel" id="test-13">
       <div class="bar">
-        <h2><Sample Test 13</h2>
-        <button type="button" onclick="toggleListen(13)"><نص الاستماع</<button>
+        <h2>Sample Test 13</h2>
+        <button type="button" onclick="toggleListen(13)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-13"><strong><Listening Text:</<strong> <Dr. Gamal Hemdan was a famous Egyptian geographer and writer. He was born in 1928 in Qalyubia, Egypt. He studied geography at Cairo University and later got his PhD from a university in England. Dr. Hemdan was not only a scientist, but also a deep thinker.</div>
-      <pre class="exam-text">< Test 13
+      <div class="listen" id="listen-13"><strong>Listening Text:</strong> Dr. Gamal Hemdan was a famous Egyptian geographer and writer. He was born in 1928 in Qalyubia, Egypt. He studied geography at Cairo University and later got his PhD from a university in England. Dr. Hemdan was not only a scientist, but also a deep thinker.</div>
+      <pre class="exam-text">Sample Test 13
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
 1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. Dr. Gamal Hemdan was a famous ................ geographer and writer.
@@ -1244,17 +1280,15 @@ Man : Thirty minutes ! That’s great. Thank you very much for your help.
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-14">
+    </section><section class="test-panel" id="test-14">
       <div class="bar">
-        <h2><Sample Test 14</h2>
+        <h2>Sample Test 14</h2>
         <button type="button" onclick="toggleListen(14)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-14"><strong><Listening Text:</<strong> <Oceans connect people from many cultures and countries, showing the beauty of diversity around the world. We all share the sea, so it is our duty to keep it safe. We can participate in beach clean-ups to keep them clean. We should teach others about saving the oceans, and reduce waste at home and school to help.</div>
-      <pre class="exam-text"><Sample Test 14
+      <div class="listen" id="listen-14"><strong>Listening Text:</strong> Oceans connect people from many cultures and countries, showing the beauty of diversity around the world. We all share the sea, so it is our duty to keep it safe. We can participate in beach clean-ups to keep them clean. We should teach others about saving the oceans, and reduce waste at home and school to help.</div>
+      <pre class="exam-text">Sample Test 14
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
-1<Listen to the text and complete :استمع إلى معلمك واكمل
+1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. Oceans connect people from many ................ and countries.
 2. We can participate in ................ clean-ups to keep them clean.
 3. We should teach others about ................ the oceans.
@@ -1345,19 +1379,18 @@ from them.
 “Digital devices”
 .............................................................................................................................................................................. .......................
 .................................................................................................................................................................................... ..................
-</<pre>
+</pre>
       <div class="notes">
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </<section>
-        <section class="test-panel" id="test-15">
+    </section><section class="test-panel" id="test-15">
       <div class="bar">
         <h2>Sample Test 15</h2>
         <button type="button" onclick="toggleListen(15)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-15"><strong><Listening Text:</strong> <Omar is 11 years old. He always thinks about his future career. He wishes to find a profession that matches his talent. He loves helping people, so he wants to be a doctor. He needs training in hospitals to get the skills needed for success. He works hard to achieve his goals.</div>
-      <pre class="exam-text"><Sample Test 15
+      <div class="listen" id="listen-15"><strong>Listening Text:</strong> Omar is 11 years old. He always thinks about his future career. He wishes to find a profession that matches his talent. He loves helping people, so he wants to be a doctor. He needs training in hospitals to get the skills needed for success. He works hard to achieve his goals.</div>
+      <pre class="exam-text">Sample Test 15
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
 1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. Omar always thinks about his future ................ .
@@ -1376,7 +1409,7 @@ a. mistake b. achievement c. problem d. accident
 82
 2
 PART
-3 <Read and complete the text with the words in the box.
+3 Read and complete the text with the words in the box.
 treats - side - exciting - speak - goal
 My dream job is to become a vet. A vet is a doctor who (1) ................ animals. 
 I love animals, so I think this job is good for me. The good (2) ................ is caring for sick 
@@ -1448,17 +1481,15 @@ Sami : Thank you for your help.
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-16">
+    </section><section class="test-panel" id="test-16">
       <div class="bar">
         <h2>Sample Test 16</h2>
         <button type="button" onclick="toggleListen(16)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-16"><strong><Listening Text:</<strong> <There are three famous learning styles. They are visual, auditory and kinesthetic. Visual learners like learning by seeing things such as reading and looking at pictures. Auditory learners prefer learning by hearing information. Kinesthetic learners learn best by moving and touching. You should understand your learning style to study better. You can choose the right method that makes learning easier and more enjoyable.</div>
-      <pre class="exam-text"><Sample Test 16
+      <div class="listen" id="listen-16"><strong>Listening Text:</strong> There are three famous learning styles. They are visual, auditory and kinesthetic. Visual learners like learning by seeing things such as reading and looking at pictures. Auditory learners prefer learning by hearing information. Kinesthetic learners learn best by moving and touching. You should understand your learning style to study better. You can choose the right method that makes learning easier and more enjoyable.</div>
+      <pre class="exam-text">Sample Test 16
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
-1 <Listen to the text and complete:استمع إلى معلمك واكمل
+1 Listen to the text and complete:استمع إلى معلمك واكمل
 1. ................ learners like learning by seeing things.
 2. Kinesthetic learners learn best by moving and ................ .
 3. You should understand your ................ style to study better.
@@ -1543,15 +1574,13 @@ Ali : That&#x27;s great idea .
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-17">
+    </section><section class="test-panel" id="test-17">
       <div class="bar">
         <h2>Sample Test 17</h2>
         <button type="button" onclick="toggleListen(17)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-17"><strong><Listening Text:</<strong> <Ashraf : Do you prefer working in a team or alone? Helmy : I prefer working in a team . Ashraf : Why do you prefer that ? Helmy : Because we can share different ideas in a group. 98 Ashraf : Don’t you feel shy to talk in front of others ? Helmy : No. I don&#x27;t feel shy. Teamwork helps you to be confident. Ashraf : What skills do you think you learn from teamwork? Helmy : Cooperation and leadership.</div>
-      <pre class="exam-text"><Sample Test 17
+      <div class="listen" id="listen-17"><strong>Listening Text:</strong> Ashraf : Do you prefer working in a team or alone? Helmy : I prefer working in a team . Ashraf : Why do you prefer that ? Helmy : Because we can share different ideas in a group. 98 Ashraf : Don’t you feel shy to talk in front of others ? Helmy : No. I don&#x27;t feel shy. Teamwork helps you to be confident. Ashraf : What skills do you think you learn from teamwork? Helmy : Cooperation and leadership.</div>
+      <pre class="exam-text">Sample Test 17
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
 1 Listen to the text and complete:استمع إلى معلمك واكمل
 1. We can share different ................ in a group.
@@ -1646,15 +1675,13 @@ Subject
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-18">
+    </section><section class="test-panel" id="test-18">
       <div class="bar">
         <h2>Sample Test 18</h2>
         <button type="button" onclick="toggleListen(18)">نص الاستماع</button>
       </div>
       <div class="listen" id="listen-18"><strong>Listening Text:</strong> People learn in many ways - some by listening, some by doing, activities and others by seeing. Auditory learners enjoy discussions, kinesthetic learners prefer hands-on activities, and visual learners use charts and images. Understanding these styles helps teachers plan better lessons and students choose the right study tools.</div>
-      <pre class="exam-text"><Sample Test 18
+      <pre class="exam-text">Sample Test 18
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
 1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. People learn in many ................ .
@@ -1735,19 +1762,18 @@ costs 4,000 pounds.
 “How to save the environment”
 .............................................................................................................................................................................. .......................
 ..................................................................................................................................................................................... ................
-</<pre>
+</pre>
       <div class="notes">
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </<section>
-        <section class="test-panel" id="test-19">
+    </section><section class="test-panel" id="test-19">
       <div class="bar">
-        <h2><Sample Test 19</h2>
+        <h2>Sample Test 19</h2>
         <button type="button" onclick="toggleListen(19)">نص الاستماع</button>
       </div>
       <div class="listen" id="listen-19"><strong>Listening Text:</strong> A role model is someone we look up to and admire. They can be parents, teachers, or famous people. Role models inspire us to be better and help us make good choices. Role models teach us important values like honesty and respect. By observing their actions, we learn how to behave and treat others.</div>
-      <pre class="exam-text"><Sample Test 19
+      <pre class="exam-text">Sample Test 19
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
 1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. Role models ................ us to be better.
@@ -1841,15 +1867,13 @@ Karim : I understand now, Mom. I&#x27;ll keep that in mind.
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-20">
+    </section><section class="test-panel" id="test-20">
       <div class="bar">
         <h2>Sample Test 20</h2>
         <button type="button" onclick="toggleListen(20)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-20"><strong><Listening Text:</<strong> <Dr. Mohamed Ghoniem is a famous Egyptian doctor and a hero to many people. He worked hard to help people with kidney diseases. Dr. Ghoniem&#x27;s achievements are many, as he developed new methods for kidney transplants and helped many patients in his community. He is brave because he worked in difficult situations and did not stop when he faced problems. Dr. Ghoniem is also very kind to his patients, always taking time to listen to them.</div>
-      <pre class="exam-text"><Sample Test 20
+      <div class="listen" id="listen-20"><strong>Listening Text:</strong> Dr. Mohamed Ghoniem is a famous Egyptian doctor and a hero to many people. He worked hard to help people with kidney diseases. Dr. Ghoniem&#x27;s achievements are many, as he developed new methods for kidney transplants and helped many patients in his community. He is brave because he worked in difficult situations and did not stop when he faced problems. Dr. Ghoniem is also very kind to his patients, always taking time to listen to them.</div>
+      <pre class="exam-text">Sample Test 20
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
 1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. Dr. Ghoniem developed new ................ for kidney transplants.
@@ -1937,15 +1961,13 @@ Adham : Yes. Joining an art workshop can improve your skills more.
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </section>
-    
-    <section class="test-panel" id="test-21">
+    </section><section class="test-panel" id="test-21">
       <div class="bar">
         <h2>Sample Test 21</h2>
         <button type="button" onclick="toggleListen(21)">نص الاستماع</button>
       </div>
-      <div class="listen" id="listen-21"><strong>Listening Text:</strong> <Finding out your own style of learning helps you learn better. Good learners don&#x27;t just memorize information-they understand it. They ask questions, take notes, and review regularly. When studying becomes difficult, good learners take breaks and try different methods. The most successful students never stop trying to improve their learning techniques.</div>
-      <pre class="exam-text"><Sample Test 21
+      <div class="listen" id="listen-21"><strong>Listening Text:</strong> Finding out your own style of learning helps you learn better. Good learners don&#x27;t just memorize information-they understand it. They ask questions, take notes, and review regularly. When studying becomes difficult, good learners take breaks and try different methods. The most successful students never stop trying to improve their learning techniques.</div>
+      <pre class="exam-text">Sample Test 21
 اختبار مجمع من كتاب الطالب والتقييمات والاختبارات السابقة
 1 Listen to the text and complete :استمع إلى معلمك واكمل
 1. Finding out your own ................ of learning helps you learn better.
@@ -1957,7 +1979,7 @@ a. emails b. websites c. ebooks d. screens
 2. The antonym of the word &quot;online&quot; is &quot; ................ &quot;.
 a. digital b. smart c. offline d. connected
 3. The suffix &quot;-er&quot; changes the verb &quot;design&quot; into a/an &quot; ................ &quot;.
-a. <adverb b. noun c. adjective d. preposition
+a. adverb b. noun c. adjective d. preposition
 4. &quot; ................ &quot; means being fair to people from different countries and cultures.
 a. Digital learner b. Smart speaker c. Global citizen d. Visual learner
 3 Read and complete the text with the words in the box.
@@ -2035,8 +2057,8 @@ Omar : That&#x27;s great work. He is a true hero.
         <label>مساحة حل الطالب (اختياري):</label>
         <textarea placeholder="اكتب إجاباتك هنا..."></textarea>
       </div>
-    </<section>
-      </<div>
+    </section>
+  </div>
   <script>
     function showTest(n, btn) {
       document.querySelectorAll(".test-panel").forEach(p => p.classList.remove("active"));
@@ -2048,5 +2070,5 @@ Omar : That&#x27;s great work. He is a true hero.
       document.getElementById("listen-" + n).classList.toggle("show");
     }
   </script>
-</<body>
-</<html>
+</body>
+</html>
